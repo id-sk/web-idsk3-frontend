@@ -1,15 +1,16 @@
 'use client';
 
 import React from 'react';
-import { 
-  SectionBlock, 
-  H3, 
-  Text, 
-  Ul, 
-  Ol, 
+import {
+  SectionBlock,
+  H3,
+  H4,
+  Text,
+  Ul,
+  Ol,
   StepItem,
-  ExtLink, 
-  CodeBlock 
+  ExtLink,
+  CodeBlock
 } from '@/app/(home)/_components/content-blocks/ContentBlocks';
 
 const TabImplementacia = () => {
@@ -17,149 +18,245 @@ const TabImplementacia = () => {
 
   return (
     <div className="animate-fade-in text-black w-full min-w-0">
-      
-      <SectionBlock titleString="Implementácia rozbaľovacieho poľa z ID-SK Frontend">
+
+      <SectionBlock titleString="Implementácia rozbaľovacieho zoznamu z knižnice @id-sk/react">
         <Text>
-          Komponenty z knižnice ID-SK Frontend môžete do svojho projektu integrovať dvoma spôsobmi v závislosti od vašej technologickej infraštruktúry:
+          Rozbaľovací zoznam môžete do svojho projektu zapojiť dvoma spôsobmi:
         </Text>
         <Ul>
-          <li><strong>Statická HTML implementácia</strong> – vhodná pre projekty bez Node.js alebo bundlera.</li>
-          <li><strong>Pokročilá integrácia (NPM + SCSS + JS)</strong> – vhodná pre projekty so správou zdrojov a build procesom.</li>
+          <li><strong>React komponent</strong> – pre aplikácie v Reacte alebo Next.js (odporúčame).</li>
+          <li><strong>Vanilla JS verzia</strong> – pre projekty bez Reactu. Do stránky vložíte bežný prvok <code className={codeClass}>&lt;select&gt;</code> a skript ho nahradí zoznamom v dizajne ID-SK. Ak sa skript nenačíta, používateľ uvidí natívny zoznam, ktorý funguje rovnako.</li>
         </Ul>
+        <Text>
+          V oboch prípadoch najprv nainštalujte balík a pripojte štýly podľa návodu na stránke Pre vývojárov.
+        </Text>
       </SectionBlock>
 
       <SectionBlock titleString="Základné požiadavky">
-        <Text>Pred začiatkom integrácie sa uistite, že máte:</Text>
         <Ul>
-          <li><strong className="font-semibold">Node.js:</strong> verzia 4.2.0 alebo vyššia.</li>
-          <li><strong className="font-semibold">Dart Sass:</strong> verzia 1.0.0 alebo vyššia.</li>
-          <li><strong className="font-semibold">Nunjucks:</strong> verzia 3.0.0 alebo vyššia (ak chcete používať makrá).</li>
+          <li><strong className="font-semibold">React verzia:</strong> React a React DOM vo verzii 19.2 alebo vyššej.</li>
+          <li><strong className="font-semibold">Vanilla verzia:</strong> moderný prehliadač s podporou ES modulov. React nepotrebujete.</li>
         </Ul>
       </SectionBlock>
 
       <SectionBlock titleString="Možnosti implementácie">
-        
+
+        {/* REACT */}
         <div className="mt-4">
-          <H3>1. Statická HTML implementácia (HTML + minifikované súbory)</H3>
-          <Text className="mb-4">
-            Ak váš projekt nevyužíva Node.js alebo bundler (napr. Webpack, Vite), môžete použiť hotové buildy. Pri inštalácii z <code className={codeClass}>dist</code> sa používajú kompilované a minifikované verzie šablóny so štýlmi. To znamená, že nebudete môcť:
-          </Text>
-          <Ul>
-            <li>selektívne zahrnúť CSS alebo JavaScript pre jednotlivé komponenty</li>
-            <li>zostaviť si vlastné štýly alebo komponenty na základe palety alebo typografických kombinácií</li>
-            <li>prispôsobiť si kód (napríklad prepísať farby alebo povoliť globálne štýly)</li>
-            <li>použiť dynamické komponenty z Nunjucks šablón</li>
-          </Ul>
+          <H3>1. React komponent</H3>
 
-          <Ol className="mt-8">
-            <StepItem title="Stiahnite a zahrňte zdroje">
-              <Text className="mb-4">
-                Stiahnite si najnovšie kompilované a minifikované verzie šablón štýlov, JavaScript a assetov. Skopírujte celý <code className={codeClass}>assets</code> priečinok a minifikované súbory do rootu vášho projektu. Štruktúra by mala vyzerať približne takto:
-              </Text>
-              <CodeBlock 
+          <Ol>
+            <StepItem title="Nainštalujte balík">
+              <CodeBlock
                 language="bash"
-                codeString={`
-                  project/ 
-                  │ 
-                  ├── assets - images  
-                             - fonts 
-                  ├── index.html 
-                  ├── frontend.min.css 
-                  ├── frontend.min.js 
-                  ├── frontend.min.css.map 
-                  └── frontend.min.js.map
-                `}
+                codeString={`npm install @id-sk/react
+# alebo
+pnpm add @id-sk/react`}
               />
             </StepItem>
 
-            <StepItem title="Prepojte štýly a skripty" className="mt-6">
+            <StepItem title="Importujte a použite komponent" className="mt-6">
               <Text className="mb-4">
-                Do časti <code className={codeClass}>head</code> vložte minifikované css. Na záver <code className={codeClass}>body</code> pripojte minifikovaný javascript a inicializujte ho.
+                Možnosti odovzdajte cez <code className={codeClass}>options</code>, prípadne zoskupené cez <code className={codeClass}>groups</code>. Na zmenu hodnoty reagujte cez <code className={codeClass}>onValueChange</code> – dostanete priamo vybranú hodnotu, nie udalosť. S atribútom <code className={codeClass}>name</code> sa hodnota odošle aj v bežnom HTML formulári.
               </Text>
-              <CodeBlock 
-                language="html"
-                codeString={`
-                  <!DOCTYPE html> 
-                  <html> 
-                    <head> 
-                      <title>Ukážka</title> 
-                      <link rel="stylesheet" href="frontend.min.css"> 
-                    </head> 
-                    <body> 
-                      <script type="module" src="./frontend.min.js"></script> 
-                      <script type="module">
-                        import { initAll } from './frontend.min.js'
-                        initAll()
-                      </script>
-                    </body> 
-                  </html>
-                `}
+              <CodeBlock
+                language="javascript"
+                title="Ukážka použitia"
+                subtitle="Kraj.jsx"
+                codeString={`'use client';
+
+import { useState } from 'react';
+import { Select } from '@id-sk/react';
+
+const kraje = [
+  { value: 'ba', label: 'Bratislavský kraj' },
+  { value: 'tt', label: 'Trnavský kraj' },
+  { value: 'tn', label: 'Trenčiansky kraj' },
+  { value: 'nr', label: 'Nitriansky kraj' },
+];
+
+export default function Kraj({ chyba }) {
+  const [kraj, setKraj] = useState('');
+
+  return (
+    <Select
+      id="kraj"
+      name="kraj"
+      label="Kraj trvalého pobytu"
+      placeholder="Vyberte kraj"
+      options={kraje}
+      value={kraj}
+      onValueChange={setKraj}
+      required
+      variant={chyba ? 'error' : 'default'}
+      errorDescription={chyba}
+    />
+  );
+}`}
               />
             </StepItem>
 
-            <StepItem title="Skopírujte HTML kód" className="mt-6">
+            <StepItem title="Zoskupené možnosti" className="mt-6">
               <Text className="mb-4">
-                Zo stránky dokumentácie stiahnite HTML kód komponentu <ExtLink href="https://komponenty.idsk3.gov.sk/components/select">rozbaľovací zoznam</ExtLink> a vložte ho do svojho HTML. Ak používate čisté HTML, musíte do značky <code className={codeClass}>&lt;div&gt;</code> pridať atribút <code className={codeClass}>id</code>. Tento atribút musí byť unikátny v rámci domény.
+                Ak odovzdáte <code className={codeClass}>groups</code>, vlastnosť <code className={codeClass}>options</code> sa ignoruje:
               </Text>
-              <CodeBlock 
-                language="html"
-                codeString={`
-                  <div class="govuk-form-group">
-                    <label class="govuk-label" for="select-1">
-                      Label text goes here
-                      <span class="idsk-required">*</span>
-                    </label>
-                    <select class="govuk-select" id="select-1" name="select-1">
-                      <option value="1">GOV.UK frontend option 1</option>
-                      <option value="2" selected>GOV.UK frontend option 2</option>
-                      <option value="3" disabled>GOV.UK frontend option 3</option>
-                    </select>
-                  </div>
-                `}
+              <CodeBlock
+                language="javascript"
+                codeString={`<Select
+  label="Úrad"
+  placeholder="Vyberte úrad"
+  groups={[
+    {
+      label: 'Bratislavský kraj',
+      options: [
+        { value: 'ou-ba', label: 'Okresný úrad Bratislava' },
+        { value: 'ou-ma', label: 'Okresný úrad Malacky' },
+      ],
+    },
+    {
+      label: 'Trnavský kraj',
+      options: [
+        { value: 'ou-tt', label: 'Okresný úrad Trnava' },
+        { value: 'ou-pn', label: 'Okresný úrad Piešťany', disabled: true },
+      ],
+    },
+  ]}
+/>`}
               />
             </StepItem>
           </Ol>
+
+          <H4>Vlastnosti komponentu Select</H4>
+          <Ul>
+            <li><code className={codeClass}>label</code> – text nad zoznamom. Uvádzajte ho vždy, inak zoznam nemá prístupný názov.</li>
+            <li><code className={codeClass}>labelDescription</code> – doplňujúci text pod nadpisom (stáva sa súčasťou názvu poľa).</li>
+            <li><code className={codeClass}>options</code> – pole možností s <code className={codeClass}>value</code>, <code className={codeClass}>label</code> a voliteľne <code className={codeClass}>disabled</code>. Ak <code className={codeClass}>value</code> chýba, použije sa <code className={codeClass}>label</code>.</li>
+            <li><code className={codeClass}>groups</code> – skupiny možností s nadpisom (obdoba <code className={codeClass}>&lt;optgroup&gt;</code>).</li>
+            <li><code className={codeClass}>placeholder</code> – text zobrazený, kým nie je nič vybrané.</li>
+            <li><code className={codeClass}>value</code> + <code className={codeClass}>onValueChange</code> (riadený režim) alebo <code className={codeClass}>defaultValue</code> (neriadený režim). Prázdny reťazec znamená „nič nevybrané“.</li>
+            <li><code className={codeClass}>name</code>, <code className={codeClass}>autoComplete</code> – pre odoslanie vo formulári a automatické dopĺňanie.</li>
+            <li><code className={codeClass}>required</code> – povinné pole, za nadpisom sa zobrazí hviezdička. Pri nepovinnom poli sa automaticky doplní text „(nepovinné pole)“.</li>
+            <li><code className={codeClass}>inputDescription</code> – nápoveda pod zoznamom.</li>
+            <li><code className={codeClass}>variant</code> – <code className={codeClass}>default</code> alebo <code className={codeClass}>error</code>; <code className={codeClass}>errorDescription</code> – text chybovej hlášky.</li>
+            <li><code className={codeClass}>size</code> – <code className={codeClass}>default</code> alebo <code className={codeClass}>sm</code>.</li>
+            <li><code className={codeClass}>disabled</code>, <code className={codeClass}>tooltip</code>, <code className={codeClass}>className</code>, <code className={codeClass}>id</code>.</li>
+            <li><code className={codeClass}>open</code>, <code className={codeClass}>defaultOpen</code>, <code className={codeClass}>onOpenChange</code> – riadenie otvorenia zoznamu.</li>
+          </Ul>
+
+          <Text>
+            Vlastnosť <code className={codeClass}>onChange</code> je zastaraná a komponent ju nevolá – použite <code className={codeClass}>onValueChange</code>. Všetky varianty si môžete vyskúšať v <ExtLink href="https://komponenty.idsk3.gov.sk/?path=/docs/atoms-select--docs">knižnici komponentov</ExtLink>.
+          </Text>
         </div>
 
+        {/* VANILLA */}
         <div>
-          <H3>2. Pokročilá integrácia (NPM + SCSS + JS)</H3>
-          
+          <H3>2. Vanilla JS verzia</H3>
+
           <Ol>
-            <StepItem title="Nainštalujte balík">
-              Pre inštaláciu cez NPM spustite (po skončení inštalácie sa balík <code className={codeClass}>@id-sk/frontend</code> objaví v <code className={codeClass}>node_modules</code>):
-              <CodeBlock 
-                language="bash"
-                codeString={`
-                  npm install nunjucks --save
-                  npm i @id-sk/frontend@3.0.0-beta.0-hotfix
-                `}
-              />
-            </StepItem>
-
-            <StepItem title="Pridajte Nunjucks/HTML" className="mt-6">
-              Do pripraveného súboru (či už .html alebo .njk) vložte kód, ktorý nájdete vyššie.
-            </StepItem>
-
-            <StepItem title="Importujte štýly" className="mt-6">
-              Pre import individuálneho IDSK komponentu, v tomto prípade Rozbaľovacieho poľa, do svojho Sass súboru pridajte:
-              <CodeBlock 
-                language="scss"
-                codeString={`
-                  @import "node_modules/@id-sk/frontend/idsk/components/select/select";
-                `}
-              />
-            </StepItem>
-
-            <StepItem title="Importujte Javascript" className="mt-6">
-              ID-SK Frontend komponenty s JavaScript správaním majú vo svojom markupe nastavený atribút <code className={codeClass}>data-module</code>. Pre import javascriptu rozbaľovacieho poľa, vložte do .js súboru:
-              <CodeBlock 
+            <StepItem title="Pripojte štýly a skript">
+              <Text className="mb-4">
+                S bundlerom (Vite, Webpack…) vo vstupnom súbore:
+              </Text>
+              <CodeBlock
                 language="javascript"
-                codeString={`
-                  import { Select, createAll } from 'govuk-frontend'
-
-                  createAll(Select)
-                `}
+                subtitle="main.js"
+                codeString={`import '@id-sk/react/style.css';
+import '@id-sk/react/vanilla';`}
               />
+              <Text className="mb-4 mt-4">
+                Bez bundlera skopírujte súbory <code className={codeClass}>dist/style.css</code> a <code className={codeClass}>dist/vanilla.es.js</code> z balíka do verejného priečinka projektu:
+              </Text>
+              <CodeBlock
+                language="html"
+                subtitle="index.html"
+                codeString={`<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ukážka rozbaľovacieho zoznamu</title>
+    <link rel="stylesheet" href="/idsk/style.css" />
+  </head>
+  <body>
+    <!-- sem vložte HTML zoznamu -->
+
+    <script type="module" src="/idsk/vanilla.es.js"></script>
+  </body>
+</html>`}
+              />
+            </StepItem>
+
+            <StepItem title="Vložte HTML kód" className="mt-6">
+              <Text className="mb-4">
+                Skript v každom obale <code className={codeClass}>idsk-select-container</code> vyhľadá prvok <code className={codeClass}>select.idsk-select</code> v <code className={codeClass}>idsk-select__wrapper</code>, vizuálne ho skryje a vytvorí nad ním tlačidlo so zoznamom. Pôvodný <code className={codeClass}>&lt;select&gt;</code> zostáva vo formulári a pri výbere sa mu nastaví hodnota a odošle udalosť <code className={codeClass}>change</code> – na zmenu teda reagujete ako pri bežnom zozname.
+              </Text>
+              <CodeBlock
+                language="html"
+                title="Rozbaľovací zoznam"
+                codeString={`<div class="idsk-select-container">
+  <label for="kraj" class="idsk-select__label">
+    <span class="idsk-select__label-text">
+      Kraj trvalého pobytu
+      <span class="idsk-select__label-not-required">(nepovinné pole)</span>
+    </span>
+  </label>
+
+  <div class="idsk-select__wrapper">
+    <select id="kraj" name="kraj" class="idsk-select idsk-select--default idsk-select--lg"
+      aria-describedby="kraj-hint">
+      <option value="">Vyberte kraj</option>
+      <option value="ba">Bratislavský kraj</option>
+      <option value="tt">Trnavský kraj</option>
+      <option value="tn">Trenčiansky kraj</option>
+      <option value="nr" disabled>Nitriansky kraj</option>
+    </select>
+  </div>
+
+  <span id="kraj-hint" class="idsk-select__description">Kraj, v ktorom máte trvalý pobyt.</span>
+</div>`}
+              />
+              <Ul>
+                <li>Možnosť s prázdnou hodnotou (<code className={codeClass}>value=""</code>) sa nezobrazí v zozname – jej text sa použije ako zástupný text (<span lang="en">placeholder</span>).</li>
+                <li>Predvolene vybranú možnosť označte atribútom <code className={codeClass}>selected</code>.</li>
+                <li>Skupiny zapíšete bežnými prvkami <code className={codeClass}>&lt;optgroup label="…"&gt;</code>.</li>
+                <li>Atribúty <code className={codeClass}>aria-describedby</code>, <code className={codeClass}>aria-invalid</code>, <code className={codeClass}>aria-errormessage</code> a <code className={codeClass}>aria-label</code> zo <code className={codeClass}>&lt;select&gt;</code> skript prenesie na nové tlačidlo. Tlačidlo prevezme aj <code className={codeClass}>id</code>, takže prepojenie s <code className={codeClass}>&lt;label for&gt;</code> zostane funkčné.</li>
+                <li>Malý zoznam: triedu <code className={codeClass}>idsk-select--lg</code> nahraďte triedou <code className={codeClass}>idsk-select--sm</code>.</li>
+              </Ul>
+            </StepItem>
+
+            <StepItem title="Povinné pole a chybový stav" className="mt-6">
+              <Text className="mb-4">
+                Pri povinnom poli nahraďte text „(nepovinné pole)“ hviezdičkou. Pri chybe pridajte k prvku <code className={codeClass}>&lt;select&gt;</code> triedu <code className={codeClass}>idsk-select--error</code> (skript podľa nej doplní ikonu) a chybovú hlášku prepojte cez <code className={codeClass}>aria-describedby</code>:
+              </Text>
+              <CodeBlock
+                language="html"
+                codeString={`<div class="idsk-select-container">
+  <label for="kraj" class="idsk-select__label">
+    <span class="idsk-select__label-text">
+      Kraj trvalého pobytu
+      <span class="idsk-select__label-required" aria-hidden="true">
+        <svg width="7" height="7" viewBox="0 0 8 7" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1.92 7.008L0.96 6.312L2.328 4.056L0 3.096L0.36 1.992L2.808 2.592L3.024 0H4.2L4.416 2.568L6.888 1.992L7.248 3.096L4.92 4.056L6.264 6.312L5.328 7.008L3.624 4.944L1.92 7.008Z" fill="currentColor"/>
+        </svg>
+      </span>
+    </span>
+  </label>
+
+  <div class="idsk-select__wrapper">
+    <select id="kraj" name="kraj" class="idsk-select idsk-select--error idsk-select--lg"
+      aria-invalid="true" aria-describedby="kraj-hint kraj-error">
+      <option value="">Vyberte kraj</option>
+      <option value="ba">Bratislavský kraj</option>
+      <option value="tt">Trnavský kraj</option>
+    </select>
+  </div>
+
+  <span id="kraj-hint" class="idsk-select__description">Kraj, v ktorom máte trvalý pobyt.</span>
+  <span id="kraj-error" class="idsk-select__error-description" role="alert">Vyberte kraj trvalého pobytu</span>
+</div>`}
+              />
+              <Text className="mb-4 mt-4">
+                Povinnosť výberu overujte vlastným skriptom alebo na serveri a zobrazte chybový stav podľa ukážky. Natívnu kontrolu prehliadača (atribút <code className={codeClass}>required</code>) nepoužívajte ako jedinú – jej chybová bublina sa viaže na skrytý pôvodný <code className={codeClass}>&lt;select&gt;</code>, nie na viditeľný zoznam, takže sa nemusí zobraziť správne.
+              </Text>
             </StepItem>
           </Ol>
         </div>

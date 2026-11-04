@@ -1,211 +1,42 @@
-'use client';
-
 import React from 'react';
 
-import {
-  SectionBlock,
-  H3,
-  Text,
-  Ul,
-  Ol,
-  StepItem,
-  ExtLink,
-  CodeBlock,
-} from '@/app/(home)/_components/content-blocks/ContentBlocks';
+import InformationBanner from '@/app/(home)/_components/information-banner/informationBannerCustom';
+import { SectionBlock, Text, ExtLink } from '@/app/(home)/_components/content-blocks/ContentBlocks';
 
-const TabImplementacia = () => {
-  const codeClass =
-    'bg-neutral-100 border border-neutral-200 font-mono text-sm px-1.5 py-0.5 rounded text-black';
+
+const ImplementaciaPripravujeme = ({ nazov = 'tohto komponentu' }) => {
+  const codeClass = 'bg-neutral-100 border border-neutral-200 font-mono text-sm px-1.5 py-0.5 rounded text-black';
 
   return (
     <div className="animate-fade-in text-black w-full min-w-0">
-      <SectionBlock titleString="Implementácia lišty spätnej väzby z ID-SK Frontend">
+      <div className="w-full overflow-hidden mb-8">
+        <InformationBanner
+          ariaLabel="Implementácia sa pripravuje"
+          type="banner"
+          variant="basic"
+          hideCloseButton={true}
+        >
+          <div className="p-2 pt-4">
+            <h2 className="text-lg sm:text-xl font-bold text-black leading-tight mb-2">
+              Implementáciu pripravujeme
+            </h2>
+            <p className="text-sm md:text-base tracking-wide leading-relaxed text-black">
+              Kód {nazov} zatiaľ nie je súčasťou knižnice <code className={codeClass}>@id-sk/react</code>. Na jeho príprave pracujeme a návod na implementáciu doplníme po jeho zverejnení.
+            </p>
+          </div>
+        </InformationBanner>
+      </div>
+
+      <SectionBlock titleString="Čo môžete urobiť teraz">
         <Text>
-          Komponent lišta spätnej väzby môžete do projektu integrovať dvoma
-          spôsobmi podľa technologickej infraštruktúry:
+          Pôvodnú knižnicu <code className={codeClass}>@id-sk/frontend</code> už pre nové projekty nepoužívajte. Kým bude komponent dostupný, riaďte sa pri vlastnej implementácii pravidlami zo záložiek Použitie, Varianty a stavy a Prístupnosť.
         </Text>
-
-        <Ul>
-          <li>
-            <strong>Statická HTML implementácia</strong> – vhodná pre projekty
-            bez Node.js alebo bundlera.
-          </li>
-          <li>
-            <strong>Pokročilá integrácia (NPM + SCSS + JS)</strong> – vhodná
-            pre projekty so správou zdrojov a build procesom.
-          </li>
-        </Ul>
-      </SectionBlock>
-
-      <SectionBlock titleString="Základné požiadavky">
-        <Text>Pred začiatkom integrácie sa uistite, že máte:</Text>
-
-        <Ul>
-          <li>
-            <strong className="font-semibold">Node.js:</strong> verzia 4.2.0
-            alebo vyššia.
-          </li>
-          <li>
-            <strong className="font-semibold">Dart Sass:</strong> verzia 1.0.0
-            alebo vyššia.
-          </li>
-          <li>
-            <strong className="font-semibold">Nunjucks:</strong> verzia 3.0.0
-            alebo vyššia, ak chcete používať makrá.
-          </li>
-        </Ul>
-      </SectionBlock>
-
-      <SectionBlock titleString="Možnosti implementácie">
-        <div className="mt-4">
-          <H3>1. Statická HTML implementácia</H3>
-
-          <Text className="mb-4">
-            Ak projekt nevyužíva Node.js alebo bundler, môžete použiť hotové
-            HTML, CSS a JavaScript súbory. Pri vlastnej implementácii zachovajte
-            sémantiku <code className={codeClass}>fieldset</code>,{' '}
-            <code className={codeClass}>legend</code>, natívne tlačidlá a
-            samostatný live región.
-          </Text>
-
-          <Ol className="mt-8">
-            <StepItem title="Stiahnite a zahrňte zdroje">
-              <Text className="mb-4">
-                Skopírujte potrebné súbory a assety do projektu. Štruktúra môže
-                vyzerať napríklad takto:
-              </Text>
-
-              <CodeBlock
-                language="bash"
-                codeString={`
-project/
-│
-├── assets/
-│   ├── images/
-│   └── fonts/
-├── index.html
-├── frontend.min.css
-├── frontend.min.js
-├── frontend.min.css.map
-└── frontend.min.js.map
-                `}
-              />
-            </StepItem>
-
-            <StepItem title="Prepojte štýly a skripty" className="mt-6">
-              <Text className="mb-4">
-                Do časti <code className={codeClass}>head</code> vložte
-                minifikovaný CSS súbor. Na koniec{' '}
-                <code className={codeClass}>body</code> pripojte JavaScript a
-                inicializujte komponenty.
-              </Text>
-
-              <CodeBlock
-                language="html"
-                codeString={`
-<!DOCTYPE html>
-<html lang="sk">
-  <head>
-    <title>Ukážka</title>
-    <link rel="stylesheet" href="frontend.min.css">
-  </head>
-  <body>
-    <script type="module" src="./frontend.min.js"></script>
-    <script type="module">
-      import { initAll } from './frontend.min.js'
-      initAll()
-    </script>
-  </body>
-</html>
-                `}
-              />
-            </StepItem>
-
-            <StepItem title="Prístupný HTML základ" className="mt-6">
-              <Text className="mb-4">
-                Pri vlastnej implementácii dodržte zoskupenie otázky a odpovedí
-                pomocou <code className={codeClass}>fieldset</code> a{' '}
-                <code className={codeClass}>legend</code>. Live región musí byť
-                v DOM už od načítania stránky.
-              </Text>
-
-              <CodeBlock
-                language="html"
-                codeString={`
-<section role="region" aria-label="Lišta spätnej väzby">
-  <p id="feedback-status" aria-live="polite" aria-atomic="true"></p>
-
-  <fieldset>
-    <legend id="feedback-question">
-      Boli tieto informácie pre vás užitočné?
-    </legend>
-
-    <button type="button">
-      <span aria-hidden="true">Áno</span>
-      <span class="sr-only">
-        Áno, tieto informácie boli pre mňa užitočné
-      </span>
-    </button>
-
-    <button type="button">
-      <span aria-hidden="true">Nie</span>
-      <span class="sr-only">
-        Nie, tieto informácie neboli pre mňa užitočné
-      </span>
-    </button>
-  </fieldset>
-
-  <a href="/kontakt/nahlasit-problem">
-    Nahlásiť chybu na stránke
-  </a>
-</section>
-                `}
-              />
-            </StepItem>
-          </Ol>
-        </div>
-
-        <div>
-          <H3>2. Pokročilá integrácia (NPM + SCSS + JS)</H3>
-
-          <Ol>
-            <StepItem title="Nainštalujte balík">
-              <Text>Pre inštaláciu cez NPM spustite:</Text>
-
-              <CodeBlock
-                language="bash"
-                codeString={`
-npm install nunjucks --save
-npm i @id-sk/frontend@3.0.0-beta.0-hotfix
-                `}
-              />
-            </StepItem>
-
-            <StepItem title="Pridajte komponent" className="mt-6">
-              V projekte použite vlastný komponent{' '}
-              <code className={codeClass}>FeedbackBarCustom</code>, ktorý
-              zabezpečuje prístupné zoskupenie otázky, tlačidiel a live
-              regiónu.
-            </StepItem>
-
-            <StepItem title="Importujte štýly" className="mt-6">
-              <Text>
-                Ak používate pôvodné ID-SK štýly, import individuálneho
-                komponentu vyzerá takto:
-              </Text>
-
-              <CodeBlock
-                language="scss"
-                codeString={`
-@import "node_modules/@id-sk/frontend/idsk/components/feedback-bar/feedback-bar";
-                `}
-              />
-            </StepItem>
-          </Ol>
-        </div>
+        <Text>
+          Aktuálny stav knižnice a zoznam dostupných komponentov nájdete v <ExtLink href="https://komponenty.idsk3.gov.sk">knižnici komponentov</ExtLink> a v <ExtLink href="https://github.com/id-sk/idsk-react-ui">repozitári na GitHub-e</ExtLink>.
+        </Text>
       </SectionBlock>
     </div>
   );
 };
 
-export default TabImplementacia;
+export default ImplementaciaPripravujeme;
