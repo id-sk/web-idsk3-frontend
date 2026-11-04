@@ -150,6 +150,10 @@ export const idskRoutes = [
         "link": "/co-je/uvod"
     },
     {
+        "name": "Legislatíva",
+        "link": "/co-je/legislativa"
+    },
+    {
         "name": "Princípy",
         "link": "/co-je/principy"
     },

@@ -9,7 +9,7 @@ import { whatIsData } from '@/constants/data.js';
 import { toNav } from '@/utils/navigation.js';
 
 // Stránky, ktoré už používajú PageLayout – postupne sem pridávaj ďalšie
-const migrated = ['/co-je/principy'];
+const migrated = ['/co-je/principy', '/co-je/legislativa'];
 
 const WhatIsLayout = ({ children }) => {
   const pathname = usePathname();
