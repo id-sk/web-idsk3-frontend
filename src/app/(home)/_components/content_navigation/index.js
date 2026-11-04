@@ -9,6 +9,12 @@ const cx = (...classes) => classes.filter(Boolean).join(' ');
 
 const OFFSET = 120;
 
+// Rezerva navyše pri schovaní mobilnej lišty, aby nevykúkal jej tieň
+const SHADOW_GAP = 16;
+
+// Odsadenie mobilnej lišty od hornej hrany v stave sticky
+const STICKY_TOP = 10;
+
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,6 +45,86 @@ const getViewport = (sc) =>
         scrollTop: sc.scrollTop,
         scrollHeight: sc.scrollHeight,
       };
+
+/* ------------------------------------------------------------------ */
+/* Mobilná lišta – pri scrolle dole odíde, pri scrolle hore sa vysunie */
+/* ------------------------------------------------------------------ */
+
+const useScrollReveal = (ref, pinnedRef) => {
+  const offsetRef = useRef(STICKY_TOP);
+  const lockRef = useRef(false);
+  const unlockTimerRef = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const sc = getScrollParent(el);
+    const getY = () => Math.max(0, sc === window ? window.scrollY : sc.scrollTop);
+    let lastY = getY();
+    let frame = null;
+
+    const apply = () => {
+      el.style.top = `${offsetRef.current}px`;
+    };
+
+    const update = () => {
+      frame = null;
+      const y = getY();
+      const delta = y - lastY;
+      lastY = y;
+
+      if (lockRef.current) return;
+
+      if (pinnedRef.current) {
+        offsetRef.current = STICKY_TOP; // rozbalené menu sa neschováva
+      } else {
+        const h = el.offsetHeight + SHADOW_GAP;
+        offsetRef.current = Math.min(STICKY_TOP, Math.max(-h, offsetRef.current - delta));
+      }
+      apply();
+    };
+
+    const onScroll = () => {
+      if (lockRef.current) {
+        lastY = getY();
+        clearTimeout(unlockTimerRef.current);
+        unlockTimerRef.current = setTimeout(() => {
+          lockRef.current = false;
+        }, 150);
+        return;
+      }
+      if (frame === null) frame = requestAnimationFrame(update);
+    };
+
+    sc.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      sc.removeEventListener('scroll', onScroll);
+      if (frame !== null) cancelAnimationFrame(frame);
+      clearTimeout(unlockTimerRef.current);
+    };
+  }, []);
+
+  // Schová lištu a počas programového scrollu (klik na kotvu) ju nechá schovanú,
+  // aby pri scrolle hore nezakryla nadpis sekcie
+  const hide = () => {
+    const el = ref.current;
+    if (!el) return;
+    offsetRef.current = -(el.offsetHeight + SHADOW_GAP);
+    el.style.top = `${offsetRef.current}px`;
+    lockRef.current = true;
+    clearTimeout(unlockTimerRef.current);
+    unlockTimerRef.current = setTimeout(() => {
+      lockRef.current = false;
+    }, 150);
+  };
+
+  return hide;
+};
+
+/* ------------------------------------------------------------------ */
+/* Aktívna sekcia podľa scrollu                                        */
+/* ------------------------------------------------------------------ */
 
 const useActiveSection = (ids, rootRef) => {
   const [activeId, setActiveId] = useState(null);
@@ -135,26 +221,52 @@ const useActiveSection = (ids, rootRef) => {
   return [activeId, scrollToSection];
 };
 
-const itemClasses = (isActive) =>
-  cx(
-    'mb-[7px] rounded-lg transition-colors duration-150',
-    'hover:ring-[4px] hover:ring-[#757575]',
-    'focus-within:outline focus-within:outline-[3px] focus-within:outline-custom-orange focus-within:outline-offset-2',
-    isActive
-      ? 'bg-[#eff5fe] border-l-[3px] border-solid border-regal-blue rounded-l-none'
-      : 'bg-transparent'
-  );
+/* ------------------------------------------------------------------ */
+/* Položky                                                             */
+/* ------------------------------------------------------------------ */
 
-const linkClasses = (isActive) =>
-  cx(
-    'block py-2 pl-[16px] pr-3 tracking-wide select-none outline-none',
-    isActive ? 'text-regal-blue' : 'text-black'
-  );
+const itemClasses = (isActive, variant = 'desktop') =>
+ variant === 'mobile'
+  ? cx(
+      'transition-colors duration-150',
+      'hover:ring-[4px] hover:ring-inset hover:ring-[#757575]',
+      'focus-within:outline focus-within:outline-[3px] focus-within:outline-custom-orange focus-within:-outline-offset-[3px]',
+      isActive
+        ? 'bg-[#EFF5FE] border-l-[3px] border-solid border-[#0B4199]'
+        : 'bg-transparent'
+    )
+    : cx(
+        'mb-[7px] rounded-lg transition-colors duration-150',
+        'hover:ring-[4px] hover:ring-[#757575]',
+        'focus-within:outline focus-within:outline-[3px] focus-within:outline-custom-orange focus-within:outline-offset-2',
+        isActive
+          ? 'bg-[#eff5fe] border-l-[3px] border-solid border-regal-blue rounded-l-none'
+          : 'bg-transparent'
+      );
 
-const ContentNavLink = ({ href, isActive, isAnchor, onAnchorClick, onNavigate, children }) => {
+const linkClasses = (isActive, variant = 'desktop') =>
+  variant === 'mobile'
+    ? cx(
+        'block py-2.5 pr-5 text-sm leading-5 tracking-tight select-none outline-none',
+        isActive ? 'pl-4 text-[#0B4199] underline' : 'pl-5 text-black'
+      )
+    : cx(
+        'block py-2 pl-[16px] pr-3 tracking-wide select-none outline-none',
+        isActive ? 'text-regal-blue' : 'text-black'
+      );
+
+const ContentNavLink = ({
+  href,
+  isActive,
+  isAnchor,
+  onAnchorClick,
+  onNavigate,
+  variant = 'desktop',
+  children,
+}) => {
   if (isAnchor) {
     return (
-      <li className={itemClasses(isActive)}>
+      <li className={itemClasses(isActive, variant)}>
         <a
           href={href}
           onClick={(e) => {
@@ -162,7 +274,7 @@ const ContentNavLink = ({ href, isActive, isAnchor, onAnchorClick, onNavigate, c
             onAnchorClick(href.slice(1));
           }}
           aria-current={isActive ? 'location' : undefined}
-          className={linkClasses(isActive)}
+          className={linkClasses(isActive, variant)}
         >
           {children}
         </a>
@@ -171,7 +283,7 @@ const ContentNavLink = ({ href, isActive, isAnchor, onAnchorClick, onNavigate, c
   }
 
   return (
-    <li className={itemClasses(isActive)}>
+    <li className={itemClasses(isActive, variant)}>
       <Link
         href={href}
         onClick={(e) => {
@@ -179,7 +291,7 @@ const ContentNavLink = ({ href, isActive, isAnchor, onAnchorClick, onNavigate, c
           onNavigate?.();
         }}
         aria-current={isActive ? 'page' : undefined}
-        className={linkClasses(isActive)}
+        className={linkClasses(isActive, variant)}
       >
         {children}
       </Link>
@@ -187,8 +299,14 @@ const ContentNavLink = ({ href, isActive, isAnchor, onAnchorClick, onNavigate, c
   );
 };
 
-const NavList = ({ data, isItemActive, onAnchorClick, onNavigate }) => (
-  <ul className="ml-0 pt-2 pr-3 pl-1 text-black list-none">
+const NavList = ({ data, isItemActive, onAnchorClick, onNavigate, variant = 'desktop' }) => (
+  <ul
+    className={
+      variant === 'mobile'
+        ? 'm-0 flex list-none flex-col gap-[5px] p-0'
+        : 'ml-0 pt-2 pr-3 pl-1 text-black list-none'
+    }
+  >
     {data.map((item) => (
       <ContentNavLink
         key={item.link}
@@ -197,6 +315,7 @@ const NavList = ({ data, isItemActive, onAnchorClick, onNavigate }) => (
         isActive={isItemActive(item)}
         onAnchorClick={onAnchorClick}
         onNavigate={onNavigate}
+        variant={variant}
       >
         {item.name}
       </ContentNavLink>
@@ -212,7 +331,12 @@ const MobileContentNav = ({ data, ariaLabel, label, currentName, isItemActive, o
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef(null);
+  const navRef = useRef(null);
+  const pinnedRef = useRef(false);
   const pathname = usePathname();
+
+  pinnedRef.current = open;
+  const hideNav = useScrollReveal(navRef, pinnedRef);
 
   // Pri prechode na inú stránku zbaľ
   useEffect(() => {
@@ -228,17 +352,19 @@ const MobileContentNav = ({ data, ariaLabel, label, currentName, isItemActive, o
   };
 
   const handleAnchorClick = (id) => {
-    // Najprv zbaľ (synchronne), aby sa výpočet pozície nerobil
+    // Najprv zbaľ (synchrónne), aby sa výpočet pozície nerobil
     // s rozbaleným zoznamom, ktorý by vzápätí zmizol a posunul obsah
     flushSync(() => setOpen(false));
+    hideNav();
     onAnchorClick(id);
   };
 
   return (
     <nav
+      ref={navRef}
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
-      className="idsk-sidebar-nav mb-2 border-b border-neutral-n400 pb-4 min-[1120px]:hidden"
+      className="idsk-sidebar-nav sticky top-[10px] z-30 mb-4 w-full rounded-[10px] border-2 border-[#BDBDBD] bg-white shadow-[0px_4px_8px_0px_rgba(26,26,26,0.20)] min-[1120px]:hidden"
     >
       <button
         ref={buttonRef}
@@ -246,14 +372,18 @@ const MobileContentNav = ({ data, ariaLabel, label, currentName, isItemActive, o
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-start justify-between gap-4 py-2 text-left"
+        className={cx(
+          'flex w-full items-start justify-between gap-4 px-5 py-2.5 text-left',
+          'rounded-[8px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-custom-orange focus-visible:-outline-offset-[3px]',
+          open && 'rounded-b-none border-b-2 border-[#BDBDBD]'
+        )}
       >
-        <span className="flex flex-col gap-1">
-          <span className="text-base font-bold leading-6 tracking-wide text-[#0B4199] underline underline-offset-4">
+        <span className="flex flex-col">
+          <span className="text-base font-bold leading-6 tracking-wide text-[#0B4199] underline">
             {label}
           </span>
           {currentName && (
-            <span className="block text-base leading-6 tracking-wide text-black">
+            <span className="block text-sm leading-5 tracking-tight text-black">
               {currentName}
             </span>
           )}
@@ -266,7 +396,7 @@ const MobileContentNav = ({ data, ariaLabel, label, currentName, isItemActive, o
           stroke="currentColor"
           strokeWidth={2}
           className={cx(
-            'mt-0.5 h-6 w-6 shrink-0 text-[#0B4199] transition-transform duration-200 motion-reduce:transition-none',
+            'h-6 w-6 shrink-0 text-[#0B4199] transition-transform duration-200 motion-reduce:transition-none',
             open && 'rotate-180'
           )}
         >
@@ -274,12 +404,17 @@ const MobileContentNav = ({ data, ariaLabel, label, currentName, isItemActive, o
         </svg>
       </button>
 
-      <div id={panelId} hidden={!open} className="mt-3">
+      <div
+        id={panelId}
+        hidden={!open}
+        className="max-h-[70vh] overflow-y-auto overscroll-contain rounded-b-[8px] py-1"
+      >
         <NavList
           data={data}
           isItemActive={isItemActive}
           onAnchorClick={handleAnchorClick}
           onNavigate={() => setOpen(false)}
+          variant="mobile"
         />
       </div>
     </nav>
