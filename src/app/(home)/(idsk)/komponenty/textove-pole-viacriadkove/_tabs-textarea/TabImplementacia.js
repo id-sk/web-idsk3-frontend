@@ -92,7 +92,7 @@ export default function Sprava({ chyba }) {
             <li><code className={codeClass}>subheading</code> – doplňujúci text hneď pod nadpisom poľa.</li>
             <li><code className={codeClass}>description</code> – nápoveda pod poľom.</li>
             <li><code className={codeClass}>variant</code> – <code className={codeClass}>default</code> alebo <code className={codeClass}>error</code>; chybový stav zobrazí ikonu a červený rámik.</li>
-            <li><code className={codeClass}>errorDescription</code> – text chybovej hlášky (zobrazí sa iba pri <code className={codeClass}>variant="error"</code>).</li>
+            <li><code className={codeClass}>errorDescription</code> – text chybovej hlášky (zobrazí sa iba pri <code className={codeClass}>variant=&quot;error&quot;</code>).</li>
             <li><code className={codeClass}>disabled</code> – neaktívne pole.</li>
             <li><code className={codeClass}>tooltip</code> – vysvetlivka pri nadpise; prijíma rovnaké vlastnosti ako komponent <code className={codeClass}>Tooltip</code>.</li>
             <li><code className={codeClass}>id</code> – identifikátor poľa; ak ho nezadáte, vygeneruje sa automaticky.</li>
@@ -186,7 +186,7 @@ import '@id-sk/react/vanilla';`}
 
             <StepItem title="Chybový stav" className="mt-6">
               <Text className="mb-4">
-                Pri chybe zmeňte triedu poľa na <code className={codeClass}>idsk-textarea--error</code>, za pole vložte ikonu a do pätičky chybovú hlášku s <code className={codeClass}>role="alert"</code>. Hlášku prepojte s poľom cez <code className={codeClass}>aria-describedby</code>, aby ju čítačka prečítala aj pri neskoršom návrate do poľa:
+                Pri chybe zmeňte triedu poľa na <code className={codeClass}>idsk-textarea--error</code>, za pole vložte ikonu a do pätičky chybovú hlášku s <code className={codeClass}>role=&quot;alert&quot;</code>. Hlášku prepojte s poľom cez <code className={codeClass}>aria-describedby</code>, aby ju čítačka prečítala aj pri neskoršom návrate do poľa:
               </Text>
               <CodeBlock
                 language="html"
@@ -223,10 +223,10 @@ import '@id-sk/react/vanilla';`}
 
             <StepItem title="Ďalšie úpravy (voliteľné)" className="mt-6">
               <Ul>
-                <li>Nepovinné pole: namiesto hviezdičky vložte do <code className={codeClass}>idsk-textarea__label-text</code> prvok <code className={codeClass}>&lt;span class="idsk-textarea__label-not-required"&gt;(nepovinné pole)&lt;/span&gt;</code> a vynechajte atribút <code className={codeClass}>required</code>.</li>
-                <li>Podnadpis: hneď za <code className={codeClass}>&lt;label&gt;</code> vložte <code className={codeClass}>&lt;span id="sprava-subheading" class="idsk-textarea__subheading"&gt;…&lt;/span&gt;</code> a jeho <code className={codeClass}>id</code> pridajte na začiatok <code className={codeClass}>aria-describedby</code>.</li>
+                <li>Nepovinné pole: namiesto hviezdičky vložte do <code className={codeClass}>idsk-textarea__label-text</code> prvok <code className={codeClass}>&lt;span class=&quot;idsk-textarea__label-not-required&quot;&gt;(nepovinné pole)&lt;/span&gt;</code> a vynechajte atribút <code className={codeClass}>required</code>.</li>
+                <li>Podnadpis: hneď za <code className={codeClass}>&lt;label&gt;</code> vložte <code className={codeClass}>&lt;span id=&quot;sprava-subheading&quot; class=&quot;idsk-textarea__subheading&quot;&gt;…&lt;/span&gt;</code> a jeho <code className={codeClass}>id</code> pridajte na začiatok <code className={codeClass}>aria-describedby</code>.</li>
                 <li>Bez počítadla: vynechajte oba prvky počítadla aj ich <code className={codeClass}>id</code> v <code className={codeClass}>aria-describedby</code>; skript také pole preskočí.</li>
-                <li>Polia vložené do stránky neskôr (napr. cez AJAX) inicializujete atribútom <code className={codeClass}>data-idsk="textarea"</code> na obale <code className={codeClass}>idsk-textarea-container</code>.</li>
+                <li>Polia vložené do stránky neskôr (napr. cez AJAX) inicializujete atribútom <code className={codeClass}>data-idsk=&quot;textarea&quot;</code> na obale <code className={codeClass}>idsk-textarea-container</code>.</li>
               </Ul>
             </StepItem>
           </Ol>

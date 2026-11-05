@@ -102,7 +102,7 @@ export default function Kontakt({ chyba }) {
             <li><code className={codeClass}>subheading</code> – doplňujúci text pod nadpisom poľa (stáva sa súčasťou názvu poľa).</li>
             <li><code className={codeClass}>description</code> – nápoveda pod poľom.</li>
             <li><code className={codeClass}>variant</code> – <code className={codeClass}>default</code> alebo <code className={codeClass}>error</code>; chybový stav zobrazí ikonu a červený rámik.</li>
-            <li><code className={codeClass}>errorDescription</code> – text chybovej hlášky (zobrazí sa iba pri <code className={codeClass}>variant="error"</code>).</li>
+            <li><code className={codeClass}>errorDescription</code> – text chybovej hlášky (zobrazí sa iba pri <code className={codeClass}>variant=&quot;error&quot;</code>).</li>
             <li><code className={codeClass}>size</code> – <code className={codeClass}>default</code> alebo <code className={codeClass}>sm</code>.</li>
             <li><code className={codeClass}>disabled</code> – neaktívne pole.</li>
             <li><code className={codeClass}>tooltip</code> – vysvetlivka pri nadpise; prijíma rovnaké vlastnosti ako komponent <code className={codeClass}>Tooltip</code>.</li>
@@ -184,7 +184,7 @@ export default function Kontakt({ chyba }) {
 
             <StepItem title="Chybový stav" className="mt-6">
               <Text className="mb-4">
-                Pri chybe zmeňte triedu poľa na <code className={codeClass}>idsk-input--error</code>, za pole vložte ikonu a pod nápovedu chybovú hlášku s <code className={codeClass}>role="alert"</code>. Hlášku prepojte s poľom cez <code className={codeClass}>aria-describedby</code>, aby ju čítačka prečítala aj pri neskoršom návrate do poľa:
+                Pri chybe zmeňte triedu poľa na <code className={codeClass}>idsk-input--error</code>, za pole vložte ikonu a pod nápovedu chybovú hlášku s <code className={codeClass}>role=&quot;alert&quot;</code>. Hlášku prepojte s poľom cez <code className={codeClass}>aria-describedby</code>, aby ju čítačka prečítala aj pri neskoršom návrate do poľa:
               </Text>
               <CodeBlock
                 language="html"
@@ -217,8 +217,8 @@ export default function Kontakt({ chyba }) {
 
             <StepItem title="Ďalšie úpravy (voliteľné)" className="mt-6">
               <Ul>
-                <li>Nepovinné pole: namiesto hviezdičky vložte do <code className={codeClass}>idsk-input__label-text</code> prvok <code className={codeClass}>&lt;span class="idsk-input__label-not-required"&gt;(nepovinné pole)&lt;/span&gt;</code> a vynechajte atribút <code className={codeClass}>required</code>.</li>
-                <li>Podnadpis: za <code className={codeClass}>idsk-input__label-text</code> vložte do <code className={codeClass}>&lt;label&gt;</code> prvok <code className={codeClass}>&lt;span class="idsk-input__subheading"&gt;…&lt;/span&gt;</code>.</li>
+                <li>Nepovinné pole: namiesto hviezdičky vložte do <code className={codeClass}>idsk-input__label-text</code> prvok <code className={codeClass}>&lt;span class=&quot;idsk-input__label-not-required&quot;&gt;(nepovinné pole)&lt;/span&gt;</code> a vynechajte atribút <code className={codeClass}>required</code>.</li>
+                <li>Podnadpis: za <code className={codeClass}>idsk-input__label-text</code> vložte do <code className={codeClass}>&lt;label&gt;</code> prvok <code className={codeClass}>&lt;span class=&quot;idsk-input__subheading&quot;&gt;…&lt;/span&gt;</code>.</li>
                 <li>Malé pole: triedu <code className={codeClass}>idsk-input--lg</code> nahraďte triedou <code className={codeClass}>idsk-input--sm</code>.</li>
                 <li>Neaktívne pole: atribút <code className={codeClass}>disabled</code> na <code className={codeClass}>&lt;input&gt;</code>.</li>
               </Ul>

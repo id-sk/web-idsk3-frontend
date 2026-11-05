@@ -4,7 +4,7 @@ import legislativeData from './legislativeData';
 
 export const metadata = {
   title: 'Legislatíva a záväzné požiadavky | IDSK',
-  description: 'Prehľad najdôležitejších právnych predpisov súvisiacich s používaním ID-SK.',
+  description: 'Prehľad najdôležitejších právnych predpisov súvisiacich s používaním IDSK.',
 };
 
 const navData = legislativeData.map((item) => ({
@@ -19,7 +19,7 @@ export default function LegislativePage() {
       intro={
         <Text>
             Pri navrhovaní a vytváraní elektronických služieb verejnej správy je potrebné dodržiavať požiadavky na používateľskú skúsenosť, prístupnosť, používateľské rozhranie, testovanie a riadenie projektu.
-            Na tejto stránke nájdete prehľad najdôležitejších právnych predpisov súvisiacich s používaním ID-SK a s návrhom používateľsky prívetivých elektronických služieb.
+            Na tejto stránke nájdete prehľad najdôležitejších právnych predpisov súvisiacich s používaním IDSK a s návrhom používateľsky prívetivých elektronických služieb.
         </Text>
       }
       navData={navData}

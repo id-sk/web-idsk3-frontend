@@ -59,7 +59,7 @@ pnpm add @id-sk/react`}
 
             <StepItem title="Importujte a použite komponent" className="mt-6">
               <Text className="mb-4">
-                Položky odovzdajte cez <code className={codeClass}>items</code> v poradí od domovskej stránky po aktuálnu. Posledná položka sa vždy zobrazí ako aktuálna stránka (bez odkazu, s <code className={codeClass}>aria-current="page"</code>), jej <code className={codeClass}>href</code> sa preto nepoužije.
+                Položky odovzdajte cez <code className={codeClass}>items</code> v poradí od domovskej stránky po aktuálnu. Posledná položka sa vždy zobrazí ako aktuálna stránka (bez odkazu, s <code className={codeClass}>aria-current=&quot;page&quot;</code>), jej <code className={codeClass}>href</code> sa preto nepoužije.
               </Text>
               <CodeBlock
                 language="javascript"
@@ -134,7 +134,7 @@ import '@id-sk/react/vanilla';`}
 
             <StepItem title="Vložte HTML kód" className="mt-6">
               <Text className="mb-4">
-                Za každou položkou okrem aktuálnej stránky nasleduje oddeľovač. Aktuálna stránka je posledná položka s <code className={codeClass}>aria-current="page"</code> a bez odkazu.
+                Za každou položkou okrem aktuálnej stránky nasleduje oddeľovač. Aktuálna stránka je posledná položka s <code className={codeClass}>aria-current=&quot;page&quot;</code> a bez odkazu.
               </Text>
               <CodeBlock
                 language="html"

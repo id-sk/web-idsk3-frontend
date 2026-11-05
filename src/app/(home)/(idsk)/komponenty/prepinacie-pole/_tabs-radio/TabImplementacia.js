@@ -26,7 +26,7 @@ const TabImplementacia = () => {
         </Text>
         <Ul>
           <li><strong>React komponent</strong> – pre aplikácie v Reacte alebo Next.js (odporúčame).</li>
-          <li><strong>HTML a CSS</strong> – pre projekty bez Reactu. Pole je postavené na natívnom prvku <code className={codeClass}>&lt;input type="radio"&gt;</code>, takže nepotrebuje žiadny JavaScript knižnice.</li>
+          <li><strong>HTML a CSS</strong> – pre projekty bez Reactu. Pole je postavené na natívnom prvku <code className={codeClass}>&lt;input type=&quot;radio&quot;&gt;</code>, takže nepotrebuje žiadny JavaScript knižnice.</li>
         </Ul>
         <Text>
           Knižnica obsahuje dva komponenty: <code className={codeClass}>RadioGroup</code>, ktorý zoskupí možnosti pod spoločnú otázku, a <code className={codeClass}>Radio</code> pre jednotlivé možnosti. Prepínacie polia používajte vždy v skupine – používateľ z nich vyberá práve jednu možnosť. V oboch prípadoch najprv nainštalujte balík a pripojte štýly podľa návodu na stránke Pre vývojárov.
@@ -196,7 +196,7 @@ export default function MiestoPobytu({ chyba }) {
 
             <StepItem title="Chybový stav" className="mt-6">
               <Text className="mb-4">
-                Pri chybe pridajte za nápovedu hlášku s <code className={codeClass}>role="alert"</code>, aby ju čítačka obrazovky oznámila, a prepojte ju so skupinou cez <code className={codeClass}>aria-describedby</code>:
+                Pri chybe pridajte za nápovedu hlášku s <code className={codeClass}>role=&quot;alert&quot;</code>, aby ju čítačka obrazovky oznámila, a prepojte ju so skupinou cez <code className={codeClass}>aria-describedby</code>:
               </Text>
               <CodeBlock
                 language="html"

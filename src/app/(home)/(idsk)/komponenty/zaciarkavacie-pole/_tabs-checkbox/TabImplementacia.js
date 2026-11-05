@@ -25,7 +25,7 @@ const TabImplementacia = () => {
         </Text>
         <Ul>
           <li><strong>React komponent</strong> – pre aplikácie v Reacte alebo Next.js (odporúčame).</li>
-          <li><strong>HTML a CSS</strong> – pre projekty bez Reactu. Pole je postavené na natívnom prvku <code className={codeClass}>&lt;input type="checkbox"&gt;</code>, takže nepotrebuje žiadny JavaScript knižnice.</li>
+          <li><strong>HTML a CSS</strong> – pre projekty bez Reactu. Pole je postavené na natívnom prvku <code className={codeClass}>&lt;input type=&quot;checkbox&quot;&gt;</code>, takže nepotrebuje žiadny JavaScript knižnice.</li>
         </Ul>
         <Text>
           Knižnica obsahuje dva komponenty: <code className={codeClass}>Checkbox</code> pre jedno pole a <code className={codeClass}>CheckboxGroup</code>, ktorý zoskupí viac polí pod spoločnú otázku. V oboch prípadoch najprv nainštalujte balík a pripojte štýly podľa návodu na stránke Pre vývojárov.
@@ -215,7 +215,7 @@ export default function StatnaPrislusnost({ chyba }) {
 
             <StepItem title="Chybový stav" className="mt-6">
               <Text className="mb-4">
-                Pri chybe pridajte za nápovedu hlášku s <code className={codeClass}>role="alert"</code>, aby ju čítačka obrazovky oznámila, a prepojte ju so skupinou cez <code className={codeClass}>aria-describedby</code>:
+                Pri chybe pridajte za nápovedu hlášku s <code className={codeClass}>role=&quot;alert&quot;</code>, aby ju čítačka obrazovky oznámila, a prepojte ju so skupinou cez <code className={codeClass}>aria-describedby</code>:
               </Text>
               <CodeBlock
                 language="html"
@@ -231,14 +231,14 @@ export default function StatnaPrislusnost({ chyba }) {
 </fieldset>`}
               />
               <Text className="mb-4 mt-4">
-                Pri samostatnom poli použite triedu <code className={codeClass}>idsk-checkbox__error-message</code> na konci prvku <code className={codeClass}>idsk-checkbox</code> a na <code className={codeClass}>&lt;input&gt;</code> doplňte <code className={codeClass}>aria-invalid="true"</code> a <code className={codeClass}>aria-describedby</code> s <code className={codeClass}>id</code> hlášky.
+                Pri samostatnom poli použite triedu <code className={codeClass}>idsk-checkbox__error-message</code> na konci prvku <code className={codeClass}>idsk-checkbox</code> a na <code className={codeClass}>&lt;input&gt;</code> doplňte <code className={codeClass}>aria-invalid=&quot;true&quot;</code> a <code className={codeClass}>aria-describedby</code> s <code className={codeClass}>id</code> hlášky.
               </Text>
             </StepItem>
 
             <StepItem title="Ďalšie úpravy (voliteľné)" className="mt-6">
               <Ul>
-                <li>Malé pole: pridajte triedu <code className={codeClass}>idsk-checkbox--sm</code> k prvku <code className={codeClass}>idsk-checkbox</code> a ikonám nastavte <code className={codeClass}>width="16" height="16"</code>.</li>
-                <li>Povinné pole: za text v <code className={codeClass}>&lt;legend&gt;</code> alebo <code className={codeClass}>&lt;label&gt;</code> doplňte <code className={codeClass}>&lt;span aria-hidden="true" class="idsk-checkbox__required"&gt;*&lt;/span&gt;</code> a povinnosť uveďte aj textom (napr. v nápovede), keďže hviezdičku čítačky neprečítajú.</li>
+                <li>Malé pole: pridajte triedu <code className={codeClass}>idsk-checkbox--sm</code> k prvku <code className={codeClass}>idsk-checkbox</code> a ikonám nastavte <code className={codeClass}>width=&quot;16&quot; height=&quot;16&quot;</code>.</li>
+                <li>Povinné pole: za text v <code className={codeClass}>&lt;legend&gt;</code> alebo <code className={codeClass}>&lt;label&gt;</code> doplňte <code className={codeClass}>&lt;span aria-hidden=&quot;true&quot; class=&quot;idsk-checkbox__required&quot;&gt;*&lt;/span&gt;</code> a povinnosť uveďte aj textom (napr. v nápovede), keďže hviezdičku čítačky neprečítajú.</li>
                 <li>Neaktívne pole: atribút <code className={codeClass}>disabled</code> na <code className={codeClass}>&lt;input&gt;</code>.</li>
                 <li>Vnorené polia (napr. podkategórie) vložte do prvku s triedou <code className={codeClass}>idsk-checkbox-group__subgroup</code>.</li>
                 <li>Neurčitý stav sa v HTML nedá zapísať atribútom, nastavte ho skriptom: <code className={codeClass}>input.indeterminate = true</code>.</li>

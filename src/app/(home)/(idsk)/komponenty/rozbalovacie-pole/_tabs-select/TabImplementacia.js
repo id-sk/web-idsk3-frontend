@@ -25,7 +25,7 @@ const TabImplementacia = () => {
         </Text>
         <Ul>
           <li><strong>React komponent</strong> – pre aplikácie v Reacte alebo Next.js (odporúčame).</li>
-          <li><strong>Vanilla JS verzia</strong> – pre projekty bez Reactu. Do stránky vložíte bežný prvok <code className={codeClass}>&lt;select&gt;</code> a skript ho nahradí zoznamom v dizajne ID-SK. Ak sa skript nenačíta, používateľ uvidí natívny zoznam, ktorý funguje rovnako.</li>
+          <li><strong>Vanilla JS verzia</strong> – pre projekty bez Reactu. Do stránky vložíte bežný prvok <code className={codeClass}>&lt;select&gt;</code> a skript ho nahradí zoznamom v dizajne IDSK. Ak sa skript nenačíta, používateľ uvidí natívny zoznam, ktorý funguje rovnako.</li>
         </Ul>
         <Text>
           V oboch prípadoch najprv nainštalujte balík a pripojte štýly podľa návodu na stránke Pre vývojárov.
@@ -215,9 +215,9 @@ import '@id-sk/react/vanilla';`}
 </div>`}
               />
               <Ul>
-                <li>Možnosť s prázdnou hodnotou (<code className={codeClass}>value=""</code>) sa nezobrazí v zozname – jej text sa použije ako zástupný text (<span lang="en">placeholder</span>).</li>
+                <li>Možnosť s prázdnou hodnotou (<code className={codeClass}>value=&quot;&quot;</code>) sa nezobrazí v zozname – jej text sa použije ako zástupný text (<span lang="en">placeholder</span>).</li>
                 <li>Predvolene vybranú možnosť označte atribútom <code className={codeClass}>selected</code>.</li>
-                <li>Skupiny zapíšete bežnými prvkami <code className={codeClass}>&lt;optgroup label="…"&gt;</code>.</li>
+                <li>Skupiny zapíšete bežnými prvkami <code className={codeClass}>&lt;optgroup label=&quot;…&quot;&gt;</code>.</li>
                 <li>Atribúty <code className={codeClass}>aria-describedby</code>, <code className={codeClass}>aria-invalid</code>, <code className={codeClass}>aria-errormessage</code> a <code className={codeClass}>aria-label</code> zo <code className={codeClass}>&lt;select&gt;</code> skript prenesie na nové tlačidlo. Tlačidlo prevezme aj <code className={codeClass}>id</code>, takže prepojenie s <code className={codeClass}>&lt;label for&gt;</code> zostane funkčné.</li>
                 <li>Malý zoznam: triedu <code className={codeClass}>idsk-select--lg</code> nahraďte triedou <code className={codeClass}>idsk-select--sm</code>.</li>
               </Ul>

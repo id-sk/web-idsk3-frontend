@@ -84,7 +84,7 @@ pnpm add @id-sk/react`}
             <StepItem title="Poskladajte hlavičku" className="mt-6">
               <Text className="mb-4">
                 Stav mobilnej zásuvky (otvorená / zatvorená) spravuje váš komponent, preto súbor
-                začína direktívou <code className={codeClass}>'use client'</code>. Položky navigácie
+                začína direktívou <code className={codeClass}>&quot;use client&quot;</code>. Položky navigácie
                 je vhodné definovať raz a použiť ich v navigácii aj v zásuvke.
               </Text>
 
@@ -255,7 +255,7 @@ export default function SiteHeader() {
             <li>
               <code className={codeClass}>items</code> – položky s <code className={codeClass}>label</code>,{' '}
               <code className={codeClass}>href</code> a <code className={codeClass}>active</code>.
-              Rozbaľovacia položka má <code className={codeClass}>variant="dropdown"</code>{' '}
+              Rozbaľovacia položka má <code className={codeClass}>variant=&quot;dropdown&quot;</code>{' '}
               a <code className={codeClass}>dropdownItems</code>.
             </li>
             <li>
@@ -506,7 +506,7 @@ import '@id-sk/react/vanilla';`}
                 <li>
                   Aktívnu položku navigácie označte triedou{' '}
                   <code className={codeClass}>idsk-header-menu-item--active</code> a atribútom{' '}
-                  <code className={codeClass}>aria-current="page"</code>.
+                  <code className={codeClass}>aria-current=&quot;page&quot;</code>.
                 </li>
                 <li>
                   Odznak novej notifikácie odstránite vymazaním prvku{' '}

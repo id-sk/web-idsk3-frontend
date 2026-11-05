@@ -31,7 +31,7 @@ const TabPristupnost = () => {
                         Ak tlačidlo obsahuje <strong>iba ikonu</strong> (napr. krížik na zatvorenie alebo lupu na vyhľadávanie), asistenčné technológie nebudú vedieť, čo robí. Vždy mu musíte pridať atribút <code className={codeClass}>aria-label</code> (napr. <code className={codeClass}>aria-label=&quot;Vyhľadať na webe&quot;</code>).
                     </li>
                     <li>
-                        Zameriavací rámik je pre prístupnosť kľúčový. Náš komponent automaticky využíva <code className={codeClass}>focus-visible</code> s výraznou oranžovou farbou ID-SK na jasnú identifikáciu zvoleného prvku.
+                        Zameriavací rámik je pre prístupnosť kľúčový. Náš komponent automaticky využíva <code className={codeClass}>focus-visible</code> s výraznou oranžovou farbou IDSK na jasnú identifikáciu zvoleného prvku.
                     </li>
                     <li>
                         Pri kritických akciách (napríklad odosielanie platieb alebo formulárov) po stlačení nastavte stav tlačidla na <code className={codeClass}>disabled</code>, čím zabránite opakovanému vykonaniu rovnakej akcie.

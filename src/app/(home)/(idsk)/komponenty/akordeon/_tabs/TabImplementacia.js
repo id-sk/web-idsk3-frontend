@@ -94,7 +94,7 @@ export default function Ziadost() {
           <H4>Vlastnosti komponentu Accordion</H4>
           <Ul>
             <li><code className={codeClass}>items</code> – pole položiek (povinné).</li>
-            <li><code className={codeClass}>showToggleAll</code> – zobrazí tlačidlo „Otvoriť všetko / Zavrieť všetko“.</li>
+            <li><code className={codeClass}>showToggleAll</code> – zobrazí tlačidlo &quot;Otvoriť všetko / Zavrieť všetko&quot;.</li>
             <li><code className={codeClass}>singleOpen</code> – naraz môže byť rozbalená iba jedna položka.</li>
             <li><code className={codeClass}>expandedItems</code> a <code className={codeClass}>onExpandedChange</code> – riadený režim: stav rozbalenia (množina <code className={codeClass}>Set</code> indexov položiek) spravuje nadradený komponent.</li>
             <li><code className={codeClass}>className</code> – vlastná CSS trieda koreňového prvku.</li>
@@ -154,7 +154,7 @@ import '@id-sk/react/vanilla';`}
 
             <StepItem title="Vložte HTML kód" className="mt-6">
               <Text className="mb-4">
-                Skript automaticky nájde a inicializuje každý prvok s atribútom <code className={codeClass}>data-idsk="accordion"</code>. Hodnoty atribútov <code className={codeClass}>id</code> a <code className={codeClass}>aria-controls</code> musia byť na stránke unikátne a navzájom prepojené.
+                Skript automaticky nájde a inicializuje každý prvok s atribútom <code className={codeClass}>data-idsk=&quot;accordion&quot;</code>. Hodnoty atribútov <code className={codeClass}>id</code> a <code className={codeClass}>aria-controls</code> musia byť na stránke unikátne a navzájom prepojené.
               </Text>
               <CodeBlock
                 language="html"
@@ -209,8 +209,8 @@ import '@id-sk/react/vanilla';`}
             <StepItem title="Upravte správanie (voliteľné)" className="mt-6">
               <Ul>
                 <li>Riadok s tlačidlom <code className={codeClass}>idsk-accordion__toggle-row</code> vynechajte, ak nechcete tlačidlo „Otvoriť všetko“.</li>
-                <li>Atribút <code className={codeClass}>data-single-open="true"</code> na koreňovom prvku zabezpečí, že naraz bude rozbalená iba jedna položka.</li>
-                <li>Položku rozbalíte už pri načítaní nastavením <code className={codeClass}>aria-expanded="true"</code> na tlačidle a odstránením atribútu <code className={codeClass}>hidden</code> z obsahu.</li>
+                <li>Atribút <code className={codeClass}>data-single-open=&quot;true&quot;</code> na koreňovom prvku zabezpečí, že naraz bude rozbalená iba jedna položka.</li>
+                <li>Položku rozbalíte už pri načítaní nastavením <code className={codeClass}>aria-expanded=&quot;true&quot;</code> na tlačidle a odstránením atribútu <code className={codeClass}>hidden</code> z obsahu.</li>
                 <li>Položku zablokujete atribútom <code className={codeClass}>disabled</code> na tlačidle.</li>
               </Ul>
             </StepItem>

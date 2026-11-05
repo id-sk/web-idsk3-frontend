@@ -123,7 +123,7 @@ import { Button } from '@id-sk/react';
 
           <H4>Na čo myslieť</H4>
           <Ul>
-            <li>Atribút <code className={codeClass}>type</code> uvádzajte vždy. Tlačidlo bez neho sa vo formulári správa ako <code className={codeClass}>type="submit"</code> a formulár odošle.</li>
+            <li>Atribút <code className={codeClass}>type</code> uvádzajte vždy. Tlačidlo bez neho sa vo formulári správa ako <code className={codeClass}>type=&quot;submit&quot;</code> a formulár odošle.</li>
             <li>Komponent blokuje opakované kliknutie počas 300 ms, aby sa formulár omylom neodoslal dvakrát.</li>
             <li>Ikony <code className={codeClass}>SearchIcon</code>, <code className={codeClass}>MailIcon</code>, <code className={codeClass}>MenuIcon</code>, <code className={codeClass}>NotificationsIcon</code>, <code className={codeClass}>PersonIcon</code> a <code className={codeClass}>CloseIcon</code> sú súčasťou balíka.</li>
           </Ul>
@@ -193,7 +193,7 @@ import { Button } from '@id-sk/react';
 
             <StepItem title="Tlačidlo s ikonou" className="mt-6">
               <Text className="mb-4">
-                Ikonu obaľte do <code className={codeClass}>&lt;span aria-hidden="true"&gt;</code>. Pri tlačidle iba s ikonou pridajte triedu <code className={codeClass}>idsk-button--icon-only</code> a popis cez <code className={codeClass}>aria-label</code>.
+                Ikonu obaľte do <code className={codeClass}>&lt;span aria-hidden=&quot;true&quot;&gt;</code>. Pri tlačidle iba s ikonou pridajte triedu <code className={codeClass}>idsk-button--icon-only</code> a popis cez <code className={codeClass}>aria-label</code>.
               </Text>
               <CodeBlock
                 language="html"

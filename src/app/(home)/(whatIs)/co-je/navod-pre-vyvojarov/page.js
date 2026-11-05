@@ -22,7 +22,7 @@ export default function DeveloperPage() {
       </h1>
 
       <Text>
-        <InlineCode>@id-sk/react</InlineCode> je hlavná knižnica komponentov používateľského rozhrania pre digitálne služby štátu. Poskytuje sadu znovupoužiteľných a prístupných React komponentov založených na dizajnovom systéme ID-SK. Pre projekty bez Reactu obsahuje knižnica aj <span lang="en">vanilla</span> JS verziu.
+        <InlineCode>@id-sk/react</InlineCode> je hlavná knižnica komponentov používateľského rozhrania pre digitálne služby štátu. Poskytuje sadu znovupoužiteľných a prístupných React komponentov založených na dizajnovom systéme IDSK. Pre projekty bez Reactu obsahuje knižnica aj <span lang="en">vanilla</span> JS verziu.
       </Text>
 
       <Text>
@@ -84,7 +84,7 @@ npm install @id-sk/react`}
 
         <H3>Možnosť A: Integrácia s Tailwind CSS v4 (odporúčame)</H3>
         <Text>
-          Ak vo svojom projekte používate Tailwind CSS v4, pridajte do hlavného CSS súboru direktívu <InlineCode>@reference</InlineCode>. Sprístupníte tým tému, premenné a všetky utility ID-SK bez toho, aby sa CSS duplikovalo:
+          Ak vo svojom projekte používate Tailwind CSS v4, pridajte do hlavného CSS súboru direktívu <InlineCode>@reference</InlineCode>. Sprístupníte tým tému, premenné a všetky utility IDSK bez toho, aby sa CSS duplikovalo:
         </Text>
 
         <CodeBlock

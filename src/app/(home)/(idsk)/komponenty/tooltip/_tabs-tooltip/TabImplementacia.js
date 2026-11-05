@@ -138,7 +138,7 @@ import '@id-sk/react/vanilla';`}
 
             <StepItem title="Vložte HTML kód" className="mt-6">
               <Text className="mb-4">
-                Text vysvetlivky zapíšte do atribútu <code className={codeClass}>data-content</code> tlačidla – bublinu s textom vytvorí skript sám. Tlačidlo bez <code className={codeClass}>data-content</code> skript ignoruje. Atribút <code className={codeClass}>data-idsk="tooltip"</code> na obale zabezpečí, že sa automaticky inicializujú aj vysvetlivky pridané do stránky neskôr.
+                Text vysvetlivky zapíšte do atribútu <code className={codeClass}>data-content</code> tlačidla – bublinu s textom vytvorí skript sám. Tlačidlo bez <code className={codeClass}>data-content</code> skript ignoruje. Atribút <code className={codeClass}>data-idsk=&quot;tooltip&quot;</code> na obale zabezpečí, že sa automaticky inicializujú aj vysvetlivky pridané do stránky neskôr.
               </Text>
               <CodeBlock
                 language="html"

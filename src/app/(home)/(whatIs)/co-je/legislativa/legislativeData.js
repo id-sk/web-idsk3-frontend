@@ -26,7 +26,7 @@ const legislativeData = [
           <li>technické a obsahové štandardy digitálnych služieb.</li>
         </Ul>
         <Text>
-          Pre ID-SK je to jeden z najdôležitejších predpisov, pretože určuje záväzné štandardy,
+          Pre IDSK je to jeden z najdôležitejších predpisov, pretože určuje záväzné štandardy,
           ktoré má používateľské rozhranie verejnej správy spĺňať.
         </Text>
         <Text>
