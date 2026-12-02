@@ -29,15 +29,7 @@ const PageLayout = ({
 
       <div className="flex-1 min-w-0 pl-0 min-[1120px]:pl-[3.75rem] py-8">
           <div className="relative h-auto">{children}</div>
-          <ButtonCustom
-            variant="tertiary"
-            status="basic"
-            iconRight={<SvgArrowUp />}
-            onClick={scrollToTop}
-            className="-ml-2 mt-8"
-          >
-            Naspäť hore
-          </ButtonCustom>
+          
         </div>
       </div>
     </main>

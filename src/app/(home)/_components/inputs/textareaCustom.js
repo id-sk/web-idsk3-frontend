@@ -2,18 +2,33 @@
 
 import React, { forwardRef, useId, useState } from 'react';
 
+/**
+ * Viacriadkové textové pole portálu s rovnakými triedami ako Textarea z @id-sk/react.
+ * Štýly sú v idsk-components.css.
+ *
+ * Mapovanie na knižnicu:
+ *   subtitle            → idsk-textarea__subheading
+ *   description/caption → idsk-textarea__description
+ *   errorMsg            → idsk-textarea__error-description
+ *   error / errorMsg    → idsk-textarea--error (inak idsk-textarea--default)
+ *
+ * Rozšírenia portálu: fullWidth (idsk-textarea-container--full-width),
+ * announceError (role="alert" na chybe), prefix „Chyba:“.
+ */
+
 const cx = (...classes) => classes.filter(Boolean).join(' ');
 const normalizeReactId = (value) => value.replace(/:/g, '');
 const mergeIds = (...ids) => ids.filter(Boolean).join(' ') || undefined;
 
-const WarningIcon = ({ className = '' }) => (
+const WarningIcon = () => (
   <svg
-    className={className}
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
     focusable="false"
     viewBox="0 0 24 24"
     fill="currentColor"
+    width="20"
+    height="20"
   >
     <path d="M12 2 1 21h22L12 2Zm1 16h-2v-2h2v2Zm0-4h-2V9h2v5Z" />
   </svg>
@@ -51,15 +66,16 @@ const TextareaCustom = forwardRef(
   ) => {
     const generatedId = normalizeReactId(useId());
     const textareaId = id || `textarea-${generatedId}`;
-    const subtitleId = subtitle ? `${textareaId}-subtitle` : undefined;
-    const descriptionId =
-      description || caption ? `${textareaId}-description` : undefined;
+    const subheadingId = subtitle ? `${textareaId}-subheading` : undefined;
+    const hintText = description || caption;
+    const hintId = hintText ? `${textareaId}-hint` : undefined;
     const errorId = errorMsg ? `${textareaId}-error` : undefined;
-    const counterLimitId =
-      maxLength !== undefined ? `${textareaId}-character-limit` : undefined;
+    const counterSrId =
+      maxLength !== undefined ? `${textareaId}-counter-sr` : undefined;
 
     const hasError = error || Boolean(errorMsg);
     const isRequired = required ?? mandatory;
+
     const [internalCount, setInternalCount] = useState(
       () => String(defaultValue ?? '').length
     );
@@ -69,9 +85,9 @@ const TextareaCustom = forwardRef(
 
     const describedBy = mergeIds(
       externalDescribedBy,
-      subtitleId,
-      descriptionId,
-      counterLimitId,
+      subheadingId,
+      hintId,
+      counterSrId,
       hasError ? errorId : undefined
     );
 
@@ -85,30 +101,21 @@ const TextareaCustom = forwardRef(
     return (
       <div
         className={cx(
-          'flex flex-col',
-          fullWidth ? 'w-full' : 'w-full max-w-[610px]',
+          'idsk-textarea-container',
+          fullWidth && 'idsk-textarea-container--full-width',
           className
         )}
       >
         {label && (
-          <label
-            htmlFor={textareaId}
-            className={cx(
-              'mb-1 flex flex-col text-[19px] leading-7 text-[#212121]',
-              disabled && 'text-[#757575]'
-            )}
-          >
-            <span>
+          <label htmlFor={textareaId} className="idsk-textarea__label">
+            <span className="idsk-textarea__label-text">
               {label}
               {isRequired ? (
-                <span aria-hidden="true" className="ml-1 text-[#C3112B]">
+                <span className="idsk-textarea__label-required" aria-hidden="true">
                   *
                 </span>
               ) : (
-                <span
-                  aria-hidden="true"
-                  className="ml-1 text-[16px] font-normal leading-6 text-[#757575]"
-                >
+                <span className="idsk-textarea__label-not-required" aria-hidden="true">
                   {optionalText}
                 </span>
               )}
@@ -117,27 +124,18 @@ const TextareaCustom = forwardRef(
         )}
 
         {subtitle && (
-          <span
-            id={subtitleId}
-            className="mb-2 text-[19px] leading-7 text-[#757575]"
-          >
+          <span id={subheadingId} className="idsk-textarea__subheading">
             {subtitle}
           </span>
         )}
 
-        <div
-          className={cx(
-            'idsk-textarea-custom-wrapper relative flex w-full',
-            disabled && 'idsk-textarea-custom-wrapper--disabled'
-          )}
-        >
+        <div className="idsk-textarea__wrapper">
           <textarea
             {...props}
             id={textareaId}
             ref={ref}
             name={name}
             rows={rows}
-            required={undefined}
             aria-required={isRequired ? 'true' : undefined}
             disabled={disabled}
             maxLength={maxLength}
@@ -148,66 +146,50 @@ const TextareaCustom = forwardRef(
             aria-invalid={hasError ? 'true' : undefined}
             aria-describedby={describedBy}
             className={cx(
-              'idsk-textarea-custom min-h-[88px] w-full rounded-[5px] border-2 bg-white px-4 pb-8 pt-2.5 text-[19px] leading-7 text-[#212121]',
-              'placeholder:text-[#757575]',
-              !disabled &&
-                'resize-y hover:ring-[4px] hover:ring-[#757575] focus:outline focus:outline-[3px] focus:outline-[#D96E00] focus:outline-offset-2',
-              disabled
-                ? 'resize-none cursor-not-allowed border-[#BDBDBD] bg-[#F5F5F5] text-[#757575]'
-                : hasError
-                  ? 'border-[#C3112B] pr-12'
-                  : 'border-[#424242]',
+              'idsk-textarea',
+              hasError ? 'idsk-textarea--error' : 'idsk-textarea--default',
               textareaClassName
             )}
           />
 
           {hasError && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-3 z-10 text-[#C3112B]"
-            >
-              <WarningIcon className="h-5 w-5" />
+            <span className="idsk-textarea__wrapper__error-icon" aria-hidden="true">
+              <WarningIcon />
             </span>
           )}
 
-          {/* Vizuálne počítadlo pre bežných používateľov */}
           {maxLength !== undefined && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-2 right-4 z-10 bg-white px-1 text-[16px] leading-6 text-[#757575]"
-            >
-              {charCount}/{maxLength}
-            </span>
+            <>
+              <span className="idsk-character-count" aria-hidden="true">
+                {charCount}/{maxLength}
+              </span>
+              <span id={counterSrId} className="idsk-character-count-sr sr-only">
+                {`Napísaných ${charCount} znakov z maximálne ${maxLength}.`}
+              </span>
+            </>
           )}
         </div>
 
-        {/* Informácia pre asistenčné technológie (čítače obrazovky) prepojená cez aria-describedby */}
-        {maxLength !== undefined && (
-          <span id={counterLimitId} className="sr-only">
-            {`Zadaných ${charCount} z maximálne ${maxLength} znakov`}
-          </span>
-        )}
+        {(hintText || (hasError && errorMsg)) && (
+          <div className="idsk-textarea__footer">
+            <div className="idsk-textarea__footer-left">
+              {hintText && (
+                <span id={hintId} className="idsk-textarea__description">
+                  {hintText}
+                </span>
+              )}
 
-        {(description || caption || hasError) && (
-          <div className="mt-2 flex flex-col">
-            {(description || caption) && (
-              <span
-                id={descriptionId}
-                className="text-[16px] leading-6 text-[#757575]"
-              >
-                {description || caption}
-              </span>
-            )}
-
-            {hasError && errorMsg && (
-              <span
-                id={errorId}
-                className="text-[19px] leading-7 text-[#C3112B]"
-              >
-                <span>Chyba: </span>
-                {errorMsg}
-              </span>
-            )}
+              {hasError && errorMsg && (
+                <span
+                  id={errorId}
+                  className="idsk-textarea__error-description"
+                  role={announceError ? 'alert' : undefined}
+                >
+                  <span>Chyba: </span>
+                  {errorMsg}
+                </span>
+              )}
+            </div>
           </div>
         )}
       </div>

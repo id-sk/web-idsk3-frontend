@@ -15,7 +15,7 @@ const InlineCode = ({ children }) => (
 
 export default function DeveloperPage() {
   return (
-    <div className="flex flex-col max-w-[1120px] px-4 sm:px-0 my-8">
+    <div className="flex flex-col max-w-[1120px] px-4 sm:px-0 my-8 min-[1160px]:px-4">
 
       <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-black leading-tight md:leading-[55px] mb-8">
         Pre vývojárov

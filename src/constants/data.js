@@ -38,7 +38,7 @@ export const componentsData = [
 ];
 
 export const whatIsData = [
-  { href: "/co-je/uvod", src: "/images/co-je-cards/co-je-id-sk.svg", title: "Úvod do dizajnového manuálu IDSK", description: "IDSK vznikol najmä za účelom zaistenia konzistentnosti dizajnu používateľských rozhraní elektronických služieb a webových sídiel slovenského e-Governmentu.", alt: ""},
+  { href: "/co-je/uvod-a-ciele", src: "/images/co-je-cards/co-je-id-sk.svg", title: "Úvod a ciele dizajnového manuálu IDSK", description: "IDSK vznikol najmä za účelom zaistenia konzistentnosti dizajnu používateľských rozhraní elektronických služieb a webových sídiel slovenského e-Governmentu.", alt: ""},
   { href: "/co-je/legislativa", src: "/images/co-je-cards/co-je-id-sk.svg", title: "Legislatíva a záväzné požiadavky", description: "Na tejto stránke nájdete prehľad najdôležitejších právnych predpisov súvisiacich s používaním IDSK a s návrhom používateľsky prívetivých elektronických služieb.", alt: ""},
   { href: "/co-je/principy", src: "/images/co-je-cards/10-principov-idsk.svg", title: "10 princípov IDSK", description: "10 princípov tvorby elektronických služieb podľa IDSK. Dizajn služby začína identifikáciou potrieb používateľov...", alt: ""},
   { href: "/co-je/metodika", src: "/images/co-je-cards/metodika-ucd.svg", title: "Metodika UCD", description: "Metodika user-centered dizajnu (UCD) zabezpečí zmysluplnosť a použiteľnosť služieb zo strany koncového používateľa - občana.", alt: "" },
@@ -47,7 +47,7 @@ export const whatIsData = [
 ];
 
 export const homePageData = [
-  { href: "/co-je/uvod", src: "/images/home-page/co-je-id-sk.svg", title: "Úvod do dizajnového manuálu IDSK", description: "IDSK vznikol najmä za účelom zaistenia konzistentnosti dizajnu používateľských rozhraní elektronických služieb a webových sídiel slovenského e-Governmentu.", alt: ""},
+  { href: "/co-je/uvod-a-ciele", src: "/images/home-page/co-je-id-sk.svg", title: "Úvod a ciele dizajnového manuálu IDSK", description: "IDSK vznikol najmä za účelom zaistenia konzistentnosti dizajnu používateľských rozhraní elektronických služieb a webových sídiel slovenského e-Governmentu.", alt: ""},
   { href: "/komponenty", src: "/images/home-page/komponenty.svg", title: "Zoznam komponentov", description: "Knižnica komponentov, ktoré sa používajú na tvorbu elektronických služieb a webových sídiel. Akordeón, Dátové polia, Hlavička, Päta, Tlačidlá, ...", alt: ""},
   { href: "/co-je/navod-pre-dizajnerov", src: "/images/home-page/10-principov-idsk.svg", title: "Návod pre dizajnérov", description: "V dizajnérskom nástroji Figma nájdete knižnicu dizajnového systému IDSK", alt: ""},
   { href: "/co-je/navod-pre-vyvojarov", src: "/images/home-page/metodika-a-usmernenia.svg", title: "Návod pre vývojárov", description: "Ak budete chcieť vytvoriť elektronickú službu pomocou IDSK, môžete využiť repozitár dostupný na GitHub-e.", alt: ""},

@@ -1,5 +1,6 @@
 // app/layout.js
-import "./globals.css";
+import './globals.css';
+import '../styles/idsk-components.css';
 
 import Navbar from "@/app/(home)/_components/navbar/navbar";
 import FooterResp from "@/app/(home)/_components/footer/FooterResp";

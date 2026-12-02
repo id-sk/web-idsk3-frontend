@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@id-sk/react": "^3.2.0",
     "dedent": "^1.7.2",
     "next": "15.5.28",
     "nodemailer": "10.2.1",

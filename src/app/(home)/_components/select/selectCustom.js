@@ -1,6 +1,21 @@
 'use client';
 
 // select/selectCustom.js
+/**
+ * Rozbaľovacie pole portálu s rovnakými triedami ako Select z @id-sk/react.
+ * Štýly sú v idsk-components.css.
+ *
+ * Mapovanie na knižnicu:
+ *   inputSize: large → idsk-select--lg, small/medium → idsk-select--sm
+ *   error / errorMsg → idsk-select--error (inak idsk-select--default)
+ *   prázdna hodnota  → idsk-select--empty
+ *   hint             → idsk-select__label-description
+ *   caption          → idsk-select__description
+ *   errorMsg         → idsk-select__error-description
+ *   stavy ako Radix  → data-state="open|closed", data-disabled
+ *
+ * Rozšírenia portálu: fullWidth (idsk-select-container--full-width), prefix „Chyba:“.
+ */
 import React, {
   forwardRef,
   useEffect,
@@ -11,7 +26,6 @@ import React, {
 import SelectOptionsList from './selectOptionsList';
 import {
   cx,
-  sizeClasses,
   ChevronDownIcon,
   WarningIcon,
   getEnabledIndexes,
@@ -51,6 +65,7 @@ const SelectDropdownCustom = forwardRef(
     const typeaheadTimeoutRef = useRef(null);
 
     const hasError = error || !!errorMsg;
+    const showError = hasError && !disabled;
     const isControlled = value !== undefined;
 
     const [internalValue, setInternalValue] = useState(defaultValue);
@@ -69,6 +84,7 @@ const SelectDropdownCustom = forwardRef(
       [
         hint ? hintId : null,
         caption && !hasError ? captionId : null,
+        showError && errorMsg ? errorId : null,
       ]
         .filter(Boolean)
         .join(' ') || undefined;
@@ -266,37 +282,35 @@ const SelectDropdownCustom = forwardRef(
       <div
         ref={wrapperRef}
         className={cx(
-          'flex flex-col',
-          fullWidth ? 'w-full' : 'w-80 max-w-full',
+          'idsk-select-container',
+          fullWidth && 'idsk-select-container--full-width',
           className
         )}
       >
         {label && (
-          <label
-            htmlFor={selectId}
-            className={cx(
-              'block text-[19px] leading-[28px] mb-1',
-              disabled ? 'text-[#757575]' : 'text-black'
-            )}
-          >
-            {label}
-            {mandatory ? (
-              <span aria-hidden="true" className="text-[#C3112B] text-xl ml-1">*</span>
-            ) : (
-              <span className="text-[#757575] text-[16px] leading-[24px] font-normal ml-1">
-                (nepovinné pole)
-              </span>
-            )}
+          <label htmlFor={selectId} className="idsk-select__label">
+            <span className="idsk-select__label-text">
+              {label}
+              {mandatory ? (
+                <span className="idsk-select__label-required" aria-hidden="true">
+                  *
+                </span>
+              ) : (
+                <span className="idsk-select__label-not-required">
+                  (nepovinné pole)
+                </span>
+              )}
+            </span>
           </label>
         )}
 
         {hint && (
-          <div id={hintId} className="text-[#757575] text-[19px] leading-[28px] mb-2">
+          <div id={hintId} className="idsk-select__label-description">
             {hint}
           </div>
         )}
 
-        <div className="relative w-full">
+        <div className="idsk-select__wrapper">
           <button
             id={selectId}
             ref={ref}
@@ -312,38 +326,29 @@ const SelectDropdownCustom = forwardRef(
             aria-required={mandatory ? 'true' : undefined}
             aria-invalid={hasError ? 'true' : undefined}
             aria-describedby={describedBy}
-            aria-errormessage={hasError && errorMsg ? errorId : undefined}
+            data-state={isOpen ? 'open' : 'closed'}
+            data-disabled={disabled ? '' : undefined}
             onClick={() => { isOpen ? closeDropdown() : openDropdown(); }}
             onKeyDown={handleKeyDown}
             className={cx(
-              'relative flex w-full items-center rounded-[5px] border-2 bg-white tracking-wide outline-none text-left transition-colors',
-              sizeClasses[inputSize] || sizeClasses.large,
-              isEmpty ? 'text-[#757575]' : 'text-[#212121]',
-              hasError && !disabled ? 'border-[#C3112B] pr-[75px]' : 'border-[#424242]',
-              disabled
-                ? 'cursor-not-allowed border-[#BDBDBD] bg-[#F5F5F5] text-[#757575]'
-                : 'cursor-pointer hover:ring-[4px] hover:ring-[#757575] focus:outline focus:outline-[3px] focus:outline-[#D96E00] focus:outline-offset-2'
+              'idsk-select',
+              showError ? 'idsk-select--error' : 'idsk-select--default',
+              inputSize === 'large' ? 'idsk-select--lg' : 'idsk-select--sm',
+              isEmpty && 'idsk-select--empty'
             )}
           >
-            <span className="block min-w-0 flex-1 truncate">
+            <span className="idsk-select__value">
               {selectedOption ? selectedOption.label : placeholder}
             </span>
 
-            {hasError && !disabled && (
-              <span aria-hidden="true" className="pointer-events-none absolute right-[45px] top-1/2 -translate-y-1/2 text-[#C3112B]">
-                <WarningIcon className="h-5 w-5" />
+            {showError && (
+              <span className="idsk-select__error-icon" aria-hidden="true">
+                <WarningIcon />
               </span>
             )}
 
-            <span
-              aria-hidden="true"
-              className={cx(
-                'pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 transition-transform',
-                isOpen && 'rotate-180',
-                disabled ? 'text-[#757575]' : 'text-[#212121]'
-              )}
-            >
-              <ChevronDownIcon className="h-5 w-5" />
+            <span className="idsk-select__chevron" aria-hidden="true">
+              <ChevronDownIcon />
             </span>
           </button>
 
@@ -354,7 +359,6 @@ const SelectDropdownCustom = forwardRef(
               options={options}
               selectedValue={selectedValue}
               highlightedIndex={highlightedIndex}
-              selectedIndex={selectedIndex}
               onOptionMouseEnter={setHighlightedIndex}
               onOptionSelect={selectOption}
             />
@@ -364,13 +368,14 @@ const SelectDropdownCustom = forwardRef(
         <input type="hidden" name={name} value={selectedValue || ''} />
 
         {caption && !hasError && (
-          <div id={captionId} className="mt-2 text-[#757575] text-[16px] leading-[24px]">
+          <div id={captionId} className="idsk-select__description">
             {caption}
           </div>
         )}
 
-        {hasError && errorMsg && !disabled && (
-          <div id={errorId} className="mt-2 text-[#C3112B] text-[19px] leading-[28px]">
+        {showError && errorMsg && (
+          <div id={errorId} className="idsk-select__error-description">
+            <span>Chyba: </span>
             {errorMsg}
           </div>
         )}

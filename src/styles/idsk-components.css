@@ -1,0 +1,1300 @@
+/*
+ * Štýly komponentov portálu s rovnakými triedami ako @id-sk/react.
+ * Dočasná náhrada za @id-sk/react/style.css, kým knižnica nevydá čisté CSS.
+ * Po prepnutí na štýly knižnice tento súbor zmažte.
+ *
+ * Importovať v koreňovom layoute ZA globals.css, aby prebil Tailwind preflight.
+ */
+
+/* ===================================================================
+   BUTTON
+   =================================================================== */
+
+.idsk-button {
+  --btn-base: #126dff;
+  --btn-hover: #0b4199;
+  --btn-active: #072c66;
+  --btn-light: #eff5fe;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 5px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.idsk-button > span[aria-hidden='true'] {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.idsk-button:focus {
+  outline: 3px solid #d96e00;
+  outline-offset: 2px;
+}
+
+.idsk-button:disabled,
+.idsk-button[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.idsk-button[aria-disabled='true'] {
+  opacity: 0.6;
+}
+
+/* ---------- Farebné schémy ---------- */
+
+.idsk-button--color-success {
+  --btn-base: #078814;
+  --btn-hover: #078814;
+  --btn-active: #033608;
+  --btn-light: #ebf5ec;
+}
+
+.idsk-button--color-error {
+  --btn-base: #c3112b;
+  --btn-hover: #c3112b;
+  --btn-active: #4e0711;
+  --btn-light: #fbeef0;
+}
+
+/* ---------- Veľkosti ---------- */
+
+.idsk-button--sm { height: 34px; }
+.idsk-button--md { height: 40px; }
+.idsk-button--lg { height: 48px; }
+
+/* Rozšírenia portálu (v knižnici nie sú) */
+.idsk-button--full-width { width: 100%; }
+
+/* ---------- Spoločný hover (len aktívne tlačidlá) ---------- */
+
+.idsk-button:not(:disabled):not([aria-disabled='true']):hover {
+  text-decoration: underline;
+  box-shadow: 0 0 0 4px #757575;
+}
+
+/* ---------- Primary ---------- */
+
+.idsk-button--primary {
+  background-color: var(--btn-base);
+  color: #fff;
+}
+
+.idsk-button--primary:not(:disabled):not([aria-disabled='true']):active,
+.idsk-button--primary.idsk-button--pressed {
+  background-color: var(--btn-active);
+  text-decoration: underline;
+  transform: scale(0.98);
+}
+
+.idsk-button--primary:disabled {
+  background-color: #bdbdbd;
+  color: #fff;
+}
+
+.idsk-button--primary[aria-disabled='true'] {
+  background-color: #e0e0e0;
+  color: #fff;
+}
+
+/* ---------- Secondary ---------- */
+
+.idsk-button--secondary {
+  background-color: #fff;
+  border: 2px solid var(--btn-hover);
+  color: var(--btn-hover);
+}
+
+.idsk-button--secondary:not(:disabled):not([aria-disabled='true']):active,
+.idsk-button--secondary.idsk-button--pressed {
+  background-color: var(--btn-light);
+  text-decoration: underline;
+  transform: scale(0.98);
+}
+
+.idsk-button--secondary:disabled,
+.idsk-button--secondary[aria-disabled='true'] {
+  background-color: #fff;
+  border-color: #bdbdbd;
+  color: #bdbdbd;
+}
+
+/* ---------- Tertiary ---------- */
+
+.idsk-button--tertiary {
+  background-color: transparent;
+  color: var(--btn-hover);
+  text-decoration: underline;
+}
+
+.idsk-button--tertiary:not(:disabled):not([aria-disabled='true']):hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.idsk-button--tertiary:not(:disabled):not([aria-disabled='true']):active,
+.idsk-button--tertiary.idsk-button--pressed {
+  background-color: var(--btn-light);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transform: scale(0.98);
+}
+
+.idsk-button--tertiary:disabled,
+.idsk-button--tertiary[aria-disabled='true'] {
+  color: #bdbdbd;
+}
+
+/* ===================================================================
+   ACCORDION
+   =================================================================== */
+
+.idsk-accordion {
+  margin-bottom: 1.5rem;
+}
+
+.idsk-accordion__item {
+  border: 1px solid #bdbdbd;
+  border-radius: 8px;
+  background-color: #f5f5f5;
+}
+
+.idsk-accordion__heading {
+  margin: 0;
+  padding: 0;
+}
+
+.idsk-accordion__button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #f5f5f5;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 200ms;
+}
+
+.idsk-accordion__button[aria-expanded='true'] {
+  border-radius: 8px 8px 0 0;
+}
+
+.idsk-accordion__button:disabled {
+  cursor: not-allowed;
+  color: #757575;
+}
+
+/* Hover a focus (+ demo stavy pre dokumentáciu) */
+.idsk-accordion__button:not(:disabled):hover,
+.demo-hover-state .idsk-accordion__button {
+  z-index: 30;
+  box-shadow: 0 0 0 4px #757575;
+}
+
+.idsk-accordion__button:focus-visible,
+.demo-focus-state .idsk-accordion__button {
+  z-index: 30;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px #d96e00;
+}
+
+.idsk-accordion__button:not(:disabled):hover:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px #d96e00, 0 0 0 4px #757575;
+}
+
+.idsk-accordion__title-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.idsk-accordion__title {
+  flex-grow: 1;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  color: #000;
+}
+
+@media (min-width: 640px) {
+  .idsk-accordion__title {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
+
+.idsk-accordion__chevron {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin-left: 1rem;
+  border-right: 2.5px solid #000;
+  border-bottom: 2.5px solid #000;
+  transform: rotate(45deg);
+  transition: transform 300ms ease-in-out;
+}
+
+.idsk-accordion__button[aria-expanded='true'] .idsk-accordion__chevron {
+  margin-top: 6px;
+  transform: rotate(-135deg);
+}
+
+.idsk-accordion__meta {
+  display: block;
+  margin-top: 4px;
+}
+
+.idsk-accordion__description {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #000;
+}
+
+.idsk-accordion__content {
+  border-top: 1px solid #e5e5e5;
+  border-radius: 0 0 8px 8px;
+  background-color: #fff;
+  color: #000;
+}
+
+.idsk-accordion__inner {
+  padding: 24px;
+}
+
+/* ===================================================================
+   FOCUS (zdieľaná pomocná trieda z knižnice)
+   =================================================================== */
+
+.idsk-focus-outline:focus-visible {
+  position: relative;
+  z-index: 10;
+  outline: 3px solid #d96e00;
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+/* ===================================================================
+   BREADCRUMBS
+   =================================================================== */
+
+.idsk-breadcrumbs {
+  font-size: 16px;
+  line-height: 24px;
+  color: #000;
+}
+
+.idsk-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.idsk-breadcrumbs__item {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.idsk-breadcrumbs__link {
+  color: #212121;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+}
+
+@media (hover: hover) {
+  a.idsk-breadcrumbs__link:hover {
+    color: #0b4199;
+    text-decoration-thickness: 3px;
+  }
+}
+
+.idsk-breadcrumbs__item--current {
+  color: #000;
+}
+
+.idsk-breadcrumbs__separator {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0 8px;
+  color: #757575;
+}
+
+/* Rozšírenie portálu: ikona domčeka */
+.idsk-breadcrumbs__home-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* Tlačidlo „…“ – skryté, zobrazí sa len na mobile pri zbalení */
+.idsk-breadcrumbs__item--expand {
+  display: none;
+}
+
+.idsk-breadcrumbs__expand-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: #000;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .idsk-breadcrumbs__expand-btn:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (max-width: 729px) {
+  .idsk-breadcrumbs[data-collapse]:not([data-expanded]) .idsk-breadcrumbs__item--expand {
+    display: flex;
+    align-items: center;
+  }
+
+  .idsk-breadcrumbs[data-collapse]:not([data-expanded]) .idsk-breadcrumbs__item--middle {
+    display: none;
+  }
+
+  .idsk-breadcrumbs[data-collapse][data-expanded] .idsk-breadcrumbs__item--expand {
+    display: none;
+  }
+}
+
+/* ===================================================================
+   CHECKBOX
+   Štruktúra ako v knižnici: skutočný <input> leží priehľadný nad
+   rámčekom, rámček kreslí label::before, fajku .idsk-checkbox__indicator.
+   =================================================================== */
+
+.idsk-checkbox {
+  --cb-size: 40px;
+  --cb-icon: 20px;
+  --cb-top: 0px;
+
+  position: relative;
+  display: block;
+  padding-left: var(--cb-size);
+}
+
+.idsk-checkbox--sm {
+  --cb-size: 24px;
+  --cb-icon: 12px;
+  --cb-top: 2px;
+}
+
+.idsk-checkbox__input {
+  position: absolute;
+  top: var(--cb-top);
+  left: 0;
+  z-index: 1;
+  width: var(--cb-size);
+  height: var(--cb-size);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.idsk-checkbox__input:focus-visible {
+  outline: none;
+}
+
+.idsk-checkbox__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  padding: 6px 0 0 12px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #000;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.idsk-checkbox--sm .idsk-checkbox__label {
+  padding-top: 0;
+}
+
+/* Rámček */
+.idsk-checkbox__label::before {
+  content: '';
+  position: absolute;
+  top: var(--cb-top);
+  left: 0;
+  box-sizing: border-box;
+  width: var(--cb-size);
+  height: var(--cb-size);
+  border: 2px solid #424242;
+  border-radius: 5px;
+  background-color: #fff;
+}
+
+/* Hover (nad rámčekom aj textom) */
+.idsk-checkbox__input:not(:disabled):hover + .idsk-checkbox__label::before,
+.idsk-checkbox__input:not(:disabled) + .idsk-checkbox__label:hover::before {
+  box-shadow: 0 0 0 4px #757575;
+}
+
+/* Focus */
+.idsk-checkbox__input:focus-visible + .idsk-checkbox__label::before {
+  outline: 3px solid #d96e00;
+  outline-offset: 2px;
+}
+
+/* Chyba */
+.idsk-checkbox__input[aria-invalid='true'] + .idsk-checkbox__label::before {
+  border-color: #c3112b;
+}
+
+/* Disabled */
+.idsk-checkbox__input:disabled,
+.idsk-checkbox__input:disabled + .idsk-checkbox__label {
+  cursor: not-allowed;
+}
+
+.idsk-checkbox__input:disabled + .idsk-checkbox__label {
+  color: #6b7280;
+}
+
+.idsk-checkbox__input:disabled + .idsk-checkbox__label::before {
+  border-color: #bdbdbd;
+}
+
+/* Fajka a pomlčka */
+.idsk-checkbox__indicator {
+  position: absolute;
+  top: var(--cb-top);
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cb-size);
+  height: var(--cb-size);
+  color: #424242;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms;
+}
+
+.idsk-checkbox__indicator svg {
+  width: var(--cb-icon);
+  height: var(--cb-icon);
+}
+
+.idsk-checkbox__input:checked:not(:indeterminate) ~ .idsk-checkbox__indicator--check,
+.idsk-checkbox__input:indeterminate ~ .idsk-checkbox__indicator--indeterminate {
+  opacity: 1;
+}
+
+.idsk-checkbox__input:disabled ~ .idsk-checkbox__indicator {
+  color: #bdbdbd;
+}
+
+/* Povinné / nepovinné */
+.idsk-checkbox__required {
+  color: #c3112b;
+}
+
+.idsk-checkbox__optional {
+  font-size: 16px;
+  line-height: 24px;
+  color: #757575;
+}
+
+/* Nápoveda a chyba */
+.idsk-checkbox__hint {
+  margin-top: 4px;
+  padding-left: 12px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #757575;
+}
+
+.idsk-checkbox__error-message {
+  display: block;
+  margin-top: 8px;
+  padding-left: 12px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #c3112b;
+}
+
+/* ===================================================================
+   RADIO
+   Štruktúra ako v knižnici: skutočný <input> leží priehľadný nad
+   krúžkom, krúžok kreslí label::before, bodku label::after.
+   =================================================================== */
+
+.idsk-radio {
+  --rb-size: 40px;
+  --rb-dot: 20px;
+  --rb-top: 0px;
+
+  position: relative;
+  display: block;
+  padding-left: var(--rb-size);
+}
+
+.idsk-radio--sm {
+  --rb-size: 24px;
+  --rb-dot: 12px;
+  --rb-top: 2px;
+}
+
+.idsk-radio__input {
+  position: absolute;
+  top: var(--rb-top);
+  left: 0;
+  z-index: 1;
+  width: var(--rb-size);
+  height: var(--rb-size);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.idsk-radio__input:focus-visible {
+  outline: none;
+}
+
+.idsk-radio__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 0 0 12px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #000;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.idsk-radio--sm .idsk-radio__label {
+  padding-top: 0;
+}
+
+/* Krúžok */
+.idsk-radio__label::before {
+  content: '';
+  position: absolute;
+  top: var(--rb-top);
+  left: 0;
+  box-sizing: border-box;
+  width: var(--rb-size);
+  height: var(--rb-size);
+  border: 2px solid #424242;
+  border-radius: 9999px;
+  background-color: #fff;
+}
+
+/* Bodka */
+.idsk-radio__label::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--rb-top) + (var(--rb-size) - var(--rb-dot)) / 2);
+  left: calc((var(--rb-size) - var(--rb-dot)) / 2);
+  width: var(--rb-dot);
+  height: var(--rb-dot);
+  border-radius: 9999px;
+  background-color: #424242;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 100ms, transform 100ms;
+  pointer-events: none;
+}
+
+.idsk-radio__input:checked + .idsk-radio__label::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hover (nad krúžkom aj textom) */
+.idsk-radio__input:not(:disabled):hover + .idsk-radio__label::before,
+.idsk-radio__input:not(:disabled) + .idsk-radio__label:hover::before {
+  box-shadow: 0 0 0 4px #757575;
+}
+
+/* Focus */
+.idsk-radio__input:focus-visible + .idsk-radio__label::before {
+  outline: 3px solid #d96e00;
+  outline-offset: 2px;
+}
+
+/* Chyba */
+.idsk-radio__input[aria-invalid='true'] + .idsk-radio__label::before {
+  border-color: #c3112b;
+}
+
+/* Disabled */
+.idsk-radio__input:disabled,
+.idsk-radio__input:disabled + .idsk-radio__label {
+  cursor: not-allowed;
+}
+
+.idsk-radio__input:disabled + .idsk-radio__label {
+  color: #6b7280;
+}
+
+.idsk-radio__input:disabled + .idsk-radio__label::before {
+  border-color: #bdbdbd;
+}
+
+.idsk-radio__input:disabled + .idsk-radio__label::after {
+  background-color: #bdbdbd;
+}
+
+.idsk-radio__hint {
+  margin-top: 4px;
+  padding-left: 12px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #757575;
+}
+
+.idsk-radio__required {
+  color: #c3112b;
+}
+
+/* ---------- Skupina ---------- */
+
+.idsk-radio-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.idsk-radio-group__legend {
+  padding: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 35px;
+  color: #000;
+}
+
+.idsk-radio-group__legend-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.idsk-radio-group__optional {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #757575;
+}
+
+.idsk-radio-group__hint {
+  margin-top: 3px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #757575;
+}
+
+.idsk-radio-group__error-message {
+  display: block;
+  margin-top: 16px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #c3112b;
+}
+
+.idsk-radio-group__items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* ===================================================================
+   TEXTAREA
+   =================================================================== */
+
+.idsk-textarea-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 610px;
+}
+
+/* Rozšírenie portálu */
+.idsk-textarea-container--full-width {
+  max-width: none;
+}
+
+.idsk-textarea__label {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-size: 19px;
+  line-height: 28px;
+  color: #212121;
+}
+
+.idsk-textarea-container:has(.idsk-textarea:disabled) .idsk-textarea__label {
+  color: #757575;
+}
+
+.idsk-textarea__label-required {
+  margin-left: 4px;
+  color: #c3112b;
+}
+
+.idsk-textarea__label-not-required {
+  margin-left: 4px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #757575;
+}
+
+.idsk-textarea__subheading {
+  margin-bottom: 4px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #757575;
+}
+
+.idsk-textarea__wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+/* Úchyt na zmenu veľkosti (ako v knižnici) */
+.idsk-textarea__wrapper::after {
+  content: '';
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  z-index: 10;
+  width: 16px;
+  height: 16px;
+  border-bottom-right-radius: 3px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='4.80078' y='4.80078' width='2.4' height='2.4' fill='%23757575'/%3E%3Crect x='9.60156' width='2.4' height='2.4' fill='%23757575'/%3E%3Crect y='9.59961' width='2.4' height='2.4' fill='%23757575'/%3E%3Crect x='9.60156' y='4.80078' width='2.4' height='2.4' fill='%23757575'/%3E%3Crect x='9.60156' y='9.59961' width='2.4' height='2.4' fill='%23757575'/%3E%3Crect x='4.80078' y='9.59961' width='2.4' height='2.4' fill='%23757575'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+.idsk-textarea__wrapper:has(.idsk-textarea:disabled)::after {
+  display: none;
+}
+
+.idsk-textarea {
+  display: flex;
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 16px 32px;
+  border: 2px solid #424242;
+  border-radius: 5px;
+  background-color: #fff;
+  font-size: 19px;
+  line-height: 28px;
+  color: #212121;
+  resize: vertical;
+}
+
+.idsk-textarea::-webkit-resizer {
+  display: none;
+}
+
+.idsk-textarea::placeholder {
+  color: #757575;
+}
+
+.idsk-textarea:not(:disabled):hover {
+  box-shadow: 0 0 0 4px #757575;
+}
+
+.idsk-textarea:focus-visible {
+  outline: 3px solid #d96e00;
+  outline-offset: 2px;
+}
+
+.idsk-textarea--error {
+  border-color: #c3112b;
+  padding-right: 48px;
+}
+
+.idsk-textarea:disabled {
+  border-color: #bdbdbd;
+  background-color: #f5f5f5;
+  color: #757575;
+  resize: none;
+  cursor: not-allowed;
+}
+
+.idsk-textarea__wrapper__error-icon {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  color: #c3112b;
+  pointer-events: none;
+}
+
+.idsk-character-count {
+  position: absolute;
+  right: 27px;
+  bottom: 8px;
+  z-index: 10;
+  padding: 0 4px;
+  background-color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+  color: #757575;
+  pointer-events: none;
+}
+
+.idsk-textarea:disabled ~ .idsk-character-count {
+  background-color: #f5f5f5;
+}
+
+.idsk-textarea__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.idsk-textarea__footer-left {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.idsk-textarea__description {
+  font-size: 16px;
+  line-height: 24px;
+  color: #757575;
+}
+
+.idsk-textarea__error-description {
+  font-size: 19px;
+  line-height: 28px;
+  color: #c3112b;
+}
+
+/* ===================================================================
+   INPUT
+   =================================================================== */
+
+.idsk-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 610px;
+}
+
+/* Rozšírenie portálu */
+.idsk-input-container--full-width {
+  max-width: none;
+}
+
+.idsk-input__label {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-size: 19px;
+  line-height: 28px;
+  color: #212121;
+}
+
+.idsk-input-container:has(.idsk-input:disabled) .idsk-input__label {
+  color: #757575;
+}
+
+.idsk-input__label-required {
+  margin-left: 4px;
+  color: #c3112b;
+}
+
+.idsk-input__label-not-required {
+  margin-left: 4px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #757575;
+}
+
+.idsk-input__subheading {
+  margin-bottom: 4px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #757575;
+}
+
+.idsk-input__input-wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.idsk-input {
+  display: flex;
+  width: 100%;
+  padding: 0 16px;
+  border: 2px solid #424242;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #212121;
+  outline: none;
+  transition: border-color 150ms, background-color 150ms, color 150ms;
+}
+
+.idsk-input--lg {
+  height: 48px;
+  font-size: 19px;
+  line-height: 28px;
+}
+
+.idsk-input--sm {
+  height: 40px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.idsk-input::placeholder {
+  color: #757575;
+}
+
+.idsk-input:not(:disabled):hover {
+  box-shadow: 0 0 0 4px #757575;
+}
+
+.idsk-input:focus-visible {
+  outline: 3px solid #d96e00;
+  outline-offset: 2px;
+}
+
+.idsk-input--error {
+  border-color: #c3112b;
+  padding-right: 48px;
+}
+
+.idsk-input:disabled {
+  border-color: #bdbdbd;
+  background-color: #f5f5f5;
+  color: #757575;
+  cursor: not-allowed;
+}
+
+.idsk-input__input-wrapper__error-icon {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  transform: translateY(-50%);
+  color: #c3112b;
+  pointer-events: none;
+}
+
+.idsk-input__description {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #757575;
+}
+
+.idsk-input__error-description {
+  font-size: 19px;
+  line-height: 28px;
+  color: #c3112b;
+}
+
+.idsk-input__input-wrapper + .idsk-input__error-description {
+  margin-top: 4px;
+}
+
+/* ===================================================================
+   SELECT
+   Stavy ako v knižnici (Radix): data-state="open|closed", data-disabled,
+   na položkách data-highlighted, data-state="checked", data-disabled.
+   =================================================================== */
+
+.idsk-select-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 20rem;
+  max-width: 100%;
+}
+
+/* Rozšírenie portálu */
+.idsk-select-container--full-width {
+  width: 100%;
+}
+
+.idsk-select__label {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-size: 19px;
+  line-height: 28px;
+  color: #000;
+}
+
+.idsk-select-container:has(.idsk-select[data-disabled]) .idsk-select__label {
+  color: #757575;
+}
+
+.idsk-select__label-required {
+  margin-left: 4px;
+  color: #c3112b;
+}
+
+.idsk-select__label-not-required {
+  margin-left: 4px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #757575;
+}
+
+.idsk-select__label-description {
+  margin-bottom: 4px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #757575;
+}
+
+.idsk-select__wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+/* Trigger */
+.idsk-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 2px solid #424242;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #212121;
+  letter-spacing: 0.025em;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 150ms, background-color 150ms, color 150ms;
+}
+
+.idsk-select--lg {
+  min-height: 48px;
+  padding: 10px 48px 10px 20px;
+  font-size: 19px;
+  line-height: 28px;
+}
+
+.idsk-select--sm {
+  min-height: 40px;
+  padding: 8px 48px 8px 16px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.idsk-select--empty {
+  color: #757575;
+}
+
+.idsk-select--error {
+  border-color: #c3112b;
+  padding-right: 75px;
+}
+
+.idsk-select:not([data-disabled]):hover {
+  box-shadow: 0 0 0 4px #757575;
+}
+
+.idsk-select:focus-visible {
+  outline: 3px solid #d96e00;
+  outline-offset: 2px;
+}
+
+.idsk-select[data-disabled] {
+  border-color: #bdbdbd;
+  background-color: #f5f5f5;
+  color: #757575;
+  cursor: not-allowed;
+}
+
+.idsk-select__value {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.idsk-select__error-icon {
+  position: absolute;
+  top: 50%;
+  right: 45px;
+  display: flex;
+  transform: translateY(-50%);
+  color: #c3112b;
+  pointer-events: none;
+}
+
+.idsk-select__chevron {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: flex;
+  transform: translateY(-50%);
+  color: #212121;
+  transition: transform 150ms;
+  pointer-events: none;
+}
+
+.idsk-select[data-state='open'] .idsk-select__chevron {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.idsk-select[data-disabled] .idsk-select__chevron {
+  color: #757575;
+}
+
+/* Rozbalený zoznam */
+.idsk-select__dropdown {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  overflow: hidden;
+  border: 2px solid #bdbdbd;
+  border-radius: 5px;
+  background-color: #fff;
+  box-shadow: 0 12px 32px 0 rgba(26, 26, 26, 0.24);
+}
+
+.idsk-select__dropdown-viewport {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.idsk-select__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 20px;
+  background-color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.025em;
+  color: #212121;
+  cursor: pointer;
+  user-select: none;
+}
+
+.idsk-select__item > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.idsk-select__item[data-highlighted] {
+  background-color: #f5f5f5;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.idsk-select__item[data-state='checked'] {
+  font-weight: 700;
+  color: #0b4199;
+}
+
+.idsk-select__item[data-state='checked']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background-color: #0b4199;
+}
+
+.idsk-select__item[data-disabled] {
+  color: #757575;
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.idsk-select__group-label {
+  padding: 4px 20px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #757575;
+}
+
+/* Popis a chyba */
+.idsk-select__description {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #757575;
+}
+
+.idsk-select__error-description {
+  margin-top: 4px;
+  font-size: 19px;
+  line-height: 28px;
+  color: #c3112b;
+}

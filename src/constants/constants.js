@@ -146,8 +146,8 @@ export const idskRoutes = [
     //     "link": "/co-je/github"
     // },
     {
-        "name": "Úvod",
-        "link": "/co-je/uvod"
+        "name": "Úvod a ciele",
+        "link": "/co-je/uvod-a-ciele"
     },
     {
         "name": "Legislatíva",

@@ -1,14 +1,22 @@
 'use client';
 
-import React, {
-  Children,
-  cloneElement,
-  forwardRef,
-  useId,
-} from 'react';
+import React, { Children, cloneElement, forwardRef, useId } from 'react';
+
+/**
+ * Prepínacie pole portálu s rovnakými triedami ako Radio / RadioGroup z @id-sk/react.
+ * Štýly sú v idsk-components.css.
+ *
+ * Mapovanie na knižnicu:
+ *   RadioButtonGroup → idsk-radio-group (fieldset)
+ *   RadioButton      → idsk-radio (+ idsk-radio--sm pre inputSize="small")
+ *
+ * Rozšírenia portálu: text „(nepovinné pole)“ (idsk-radio-group__optional),
+ * prefix „Chyba:“ v chybovej hláške.
+ */
 
 const normalizeReactId = (value) => value.replace(/:/g, '');
 const mergeIds = (...ids) => ids.filter(Boolean).join(' ') || undefined;
+const cx = (...classes) => classes.filter(Boolean).join(' ');
 
 export const RadioButtonGroup = ({
   id,
@@ -30,7 +38,7 @@ export const RadioButtonGroup = ({
   const hasError = Boolean(errorMsg);
   const isRequired = required ?? mandatory;
 
-  const groupDescribedBy = mergeIds(externalDescribedBy, hintId);
+  const groupDescribedBy = mergeIds(externalDescribedBy, hintId, errorId);
 
   const renderedChildren = Children.map(children, (child) => {
     if (!React.isValidElement(child)) {
@@ -47,51 +55,43 @@ export const RadioButtonGroup = ({
     <fieldset
       {...props}
       id={groupId}
-      className={`flex flex-col ${className}`}
+      className={cx('idsk-radio-group', className)}
       role="radiogroup"
       aria-required={isRequired ? 'true' : undefined}
       aria-describedby={groupDescribedBy}
       aria-invalid={hasError ? 'true' : undefined}
-      aria-errormessage={hasError ? errorId : undefined}
     >
       {legend && (
-        <legend
-          className={`text-[24px] font-bold leading-[35px] text-black ${
-            hint ? 'mb-[3px]' : 'mb-7'
-          }`}
-        >
-          {legend}
-          {isRequired ? (
-            <span aria-hidden="true" className="ml-1 text-[#C3112B]">
-              *
-            </span>
-          ) : (
-            <span aria-hidden="true" className="ml-1 text-[16px] font-normal leading-[24px] text-[#757575]">
-              (nepovinné pole)
-            </span>
-          )}
+        <legend className="idsk-radio-group__legend">
+          <span className="idsk-radio-group__legend-content">
+            {legend}
+            {isRequired ? (
+              <span aria-hidden="true" className="idsk-radio__required">
+                *
+              </span>
+            ) : (
+              <span aria-hidden="true" className="idsk-radio-group__optional">
+                (nepovinné pole)
+              </span>
+            )}
+          </span>
         </legend>
       )}
 
       {hint && (
-        <div
-          id={hintId}
-          className="mb-7 text-[19px] leading-[28px] text-[#757575]"
-        >
+        <div id={hintId} className="idsk-radio-group__hint">
           {hint}
         </div>
       )}
 
-      <div className="flex flex-col gap-4">{renderedChildren}</div>
-
       {hasError && (
-        <div id={errorId} className="mt-4 flex items-start">
-          <span className="text-[19px] leading-[28px] text-[#C3112B]">
-            <span>Chyba: </span>
-            {errorMsg}
-          </span>
+        <div id={errorId} className="idsk-radio-group__error-message">
+          <span>Chyba: </span>
+          {errorMsg}
         </div>
       )}
+
+      <div className="idsk-radio-group__items">{renderedChildren}</div>
     </fieldset>
   );
 };
@@ -117,85 +117,35 @@ export const RadioButton = forwardRef(
     const radioId = id || `radio-${generatedId}`;
     const itemHintId = hint ? `${radioId}-hint` : undefined;
 
-    const describedBy = mergeIds(
-      externalDescribedBy,
-      itemHintId
-    );
-
-    const isSmall = inputSize === 'small';
-    const boxSizeClass = isSmall
-      ? 'h-[24px] w-[24px]'
-      : 'h-[40px] w-[40px]';
-    const dotSizeClass = isSmall
-      ? 'h-[12px] w-[12px]'
-      : 'h-[20px] w-[20px]';
-    const textOffsetClass = isSmall ? 'ml-[36px]' : 'ml-[52px]';
+    const describedBy = mergeIds(externalDescribedBy, itemHintId);
 
     return (
-      <div className={`flex flex-col ${className}`}>
-        <label
-          htmlFor={radioId}
-          className={`relative flex items-center group ${
-            disabled ? 'cursor-not-allowed' : 'cursor-pointer'
-          }`}
-        >
-          <input
-            {...props}
-            id={radioId}
-            ref={ref}
-            type="radio"
-            name={name}
-            value={value}
-            disabled={disabled}
-            aria-describedby={describedBy}
-            className="peer sr-only"
-          />
-          <div
-            className={`
-              custom-radio-circle
-              flex shrink-0 items-center justify-center rounded-full border-2
-              bg-white ${boxSizeClass}
-              peer-focus-visible:outline peer-focus-visible:outline-[3px]
-              peer-focus-visible:outline-[#d96e00]
-              peer-focus-visible:outline-offset-2
-              ${
-                !disabled
-                  ? 'group-hover:ring-[4px] group-hover:ring-[#757575]'
-                  : ''
-              }
-              peer-checked:[&>div]:scale-100
-              peer-checked:[&>div]:opacity-100
-              peer-disabled:cursor-not-allowed
-              peer-disabled:border-[#bdbdbd]
-              peer-disabled:hover:ring-[0px]
-              ${error ? 'border-[#C3112B]' : 'border-[#424242]'}
-            `}
-          >
-            <div
-              className={`
-                custom-radio-dot
-                ${dotSizeClass} scale-50 rounded-full bg-[#424242] opacity-0
-                transition-all duration-100
-              `}
-            />
-          </div>
+      <div
+        className={cx(
+          'idsk-radio',
+          inputSize === 'small' && 'idsk-radio--sm',
+          className
+        )}
+      >
+        <input
+          {...props}
+          id={radioId}
+          ref={ref}
+          type="radio"
+          name={name}
+          value={value}
+          disabled={disabled}
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={describedBy}
+          className="idsk-radio__input"
+        />
 
-          {label && (
-            <span
-              className={`ml-3 text-[19px] leading-[28px] ${
-                disabled ? 'text-gray-500' : 'text-black'
-              }`}
-            >
-              {label}
-            </span>
-          )}
+        <label htmlFor={radioId} className="idsk-radio__label">
+          {label}
         </label>
 
         {hint && (
-          <div
-            id={itemHintId}
-            className={`${textOffsetClass} mt-1 text-[19px] leading-[28px] text-[#757575]`}
-          >
+          <div id={itemHintId} className="idsk-radio__hint">
             {hint}
           </div>
         )}

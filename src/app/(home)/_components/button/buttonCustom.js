@@ -3,6 +3,33 @@
 import React, { forwardRef, useState } from 'react';
 import Link from 'next/link';
 
+/**
+ * Tlačidlo portálu s rovnakými triedami ako Button z @id-sk/react.
+ * Štýly sú v idsk-components.css.
+ *
+ * Mapovanie na knižnicu:
+ *   status:  basic → color-primary, success → color-success, warning → color-error
+ *   size:    small → sm, medium → md, large → lg
+ */
+
+const idskVariant = {
+  primary: 'idsk-button--primary',
+  secondary: 'idsk-button--secondary',
+  tertiary: 'idsk-button--tertiary',
+};
+
+const idskColorScheme = {
+  basic: 'idsk-button--color-primary',
+  success: 'idsk-button--color-success',
+  warning: 'idsk-button--color-error',
+};
+
+const idskSize = {
+  small: 'idsk-button--sm',
+  medium: 'idsk-button--md',
+  large: 'idsk-button--lg',
+};
+
 const ButtonCustom = forwardRef(({
   children,
   variant = 'primary', // primary | secondary | tertiary
@@ -10,6 +37,7 @@ const ButtonCustom = forwardRef(({
   size = 'large',      // small | medium | large
   iconLeft,
   iconRight,
+  iconOnly = false,
   fullWidth = false,
   disabled = false,
   href,
@@ -23,154 +51,18 @@ const ButtonCustom = forwardRef(({
   const [isEnterPressed, setIsEnterPressed] = useState(false);
   const isLink = Boolean(href);
 
-  const colors = {
-    blue: {
-      base: '#126dff',
-      hover: '#0B4199',
-      active: '#072c66',
-      light: '#eff5fe',
-    },
-    green: {
-      base: '#078814',
-      hover: '#078814',
-      active: '#033608',
-      light: '#ebf5ec',
-    },
-    red: {
-      base: '#c3112b',
-      hover: '#c3112b',
-      active: '#4e0711',
-      light: '#fbeef0',
-    },
-    grey: {
-      border: '#bdbdbd',
-      text: '#fff',
-      bg: '#e0e0e0',
-    },
-    white: {
-      background: '#fff',
-    },
-  };
-
-  const s =
-    status === 'success'
-      ? colors.green
-      : status === 'warning'
-        ? colors.red
-        : colors.blue;
-
-  const buttonStyle = !disabled
-    ? {
-        '--btn-base': s.base,
-        '--btn-hover': s.hover,
-        '--btn-active': s.active,
-        '--btn-light': s.light,
-      }
-    : {
-        '--btn-base': colors.grey.bg,
-        '--btn-text': colors.grey.text,
-        '--btn-border': colors.grey.border,
-        '--btn-background': colors.white.background,
-      };
-
-  const baseClasses = `
-    inline-flex items-center justify-center font-bold tracking-wide
-    p-[12px] rounded-[5px] gap-[10px] outline-none
-    focus:outline focus:outline-[3px] focus:outline-[#d96e00] focus:outline-offset-2
-    disabled:cursor-not-allowed
-  `;
-
-  const variantClasses = {
-    primary: `
-      bg-[var(--btn-base)] text-white
-
-      ${
-        isLink
-          ? !disabled
-            ? `
-              hover:underline hover:ring-[4px] hover:ring-[#757575]
-              active:bg-[var(--btn-active)] active:scale-[0.98] active:underline
-            `
-            : ''
-          : `
-            enabled:hover:underline enabled:hover:ring-[4px] enabled:hover:ring-[#757575]
-            enabled:active:bg-[var(--btn-active)] enabled:active:scale-[0.98] enabled:active:underline
-
-            disabled:bg-[var(--btn-border)] disabled:text-[var(--btn-text)]
-          `
-      }
-
-      ${
-        isEnterPressed && !disabled
-          ? '!bg-[var(--btn-active)] !scale-[0.98] !underline'
-          : ''
-      }
-    `,
-
-    secondary: `
-      bg-white border-2 border-[var(--btn-hover)] text-[var(--btn-hover)]
-
-      ${
-        isLink
-          ? !disabled
-            ? `
-              hover:border-[var(--btn-hover)] hover:text-[var(--btn-hover)]
-              hover:underline hover:ring-[4px] hover:ring-[#757575]
-              active:bg-[var(--btn-light)] active:underline active:scale-[0.98]
-            `
-            : ''
-          : `
-            enabled:hover:border-[var(--btn-hover)] enabled:hover:text-[var(--btn-hover)]
-            enabled:hover:underline enabled:hover:ring-[4px] enabled:hover:ring-[#757575]
-            enabled:active:bg-[var(--btn-light)] enabled:active:underline enabled:active:scale-[0.98]
-
-            disabled:bg-white disabled:border-[var(--btn-border)] disabled:text-[var(--btn-border)]
-          `
-      }
-
-      ${
-        isEnterPressed && !disabled
-          ? '!bg-[var(--btn-light)] !scale-[0.98] !underline'
-          : ''
-      }
-    `,
-
-    tertiary: `
-      bg-transparent text-[var(--btn-hover)] underline
-
-      ${
-        isLink
-          ? !disabled
-            ? `
-              hover:underline hover:decoration-[2px] hover:underline-offset-[3px]
-              hover:ring-[4px] hover:ring-[#757575]
-              active:bg-[var(--btn-light)] active:underline active:decoration-[2px]
-              active:underline-offset-[3px] active:scale-[0.98]
-            `
-            : ''
-          : `
-            enabled:hover:underline enabled:hover:decoration-[2px] enabled:hover:underline-offset-[3px]
-            enabled:hover:ring-[4px] enabled:hover:ring-[#757575]
-            enabled:active:bg-[var(--btn-light)] enabled:active:underline enabled:active:decoration-[2px]
-            enabled:active:underline-offset-[3px] enabled:active:scale-[0.98]
-
-            disabled:text-[var(--btn-border)]
-          `
-      }
-
-      ${
-        isEnterPressed && !disabled
-          ? '!bg-[var(--btn-light)] !decoration-[2px] !underline-offset-[3px] !scale-[0.98]'
-          : ''
-      }
-    `,
-  };
-
-  const sizeClasses = {
-    small: 'h-[34px]',
-    medium: 'h-[40px]',
-    large: 'h-[48px]',
-  };
+  const classes = [
+    'idsk-button',
+    idskVariant[variant],
+    idskColorScheme[status],
+    idskSize[size],
+    iconOnly && 'idsk-button--icon-only',
+    fullWidth && 'idsk-button--full-width',
+    isEnterPressed && !disabled && 'idsk-button--pressed',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const handleClick = (e) => {
     if (disabled) {
@@ -205,34 +97,11 @@ const ButtonCustom = forwardRef(({
 
   const content = (
     <>
-      {iconLeft && (
-        <span className="flex-shrink-0">
-          {iconLeft}
-        </span>
-      )}
-
-      {children && (
-        <span>
-          {children}
-        </span>
-      )}
-
-      {iconRight && (
-        <span className="flex-shrink-0">
-          {iconRight}
-        </span>
-      )}
+      {iconLeft != null && <span aria-hidden="true">{iconLeft}</span>}
+      {children != null && <span>{children}</span>}
+      {iconRight != null && <span aria-hidden="true">{iconRight}</span>}
     </>
   );
-
-  const classes = `
-    ${baseClasses}
-    ${variantClasses[variant]}
-    ${sizeClasses[size]}
-    ${fullWidth ? 'w-full' : ''}
-    ${disabled && isLink ? 'cursor-not-allowed opacity-60' : ''}
-    ${className}
-  `;
 
   if (isLink) {
     return (
@@ -241,7 +110,6 @@ const ButtonCustom = forwardRef(({
         href={href}
         aria-disabled={disabled ? 'true' : undefined}
         tabIndex={disabled ? -1 : undefined}
-        style={buttonStyle}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         onKeyUp={handleKeyUp}
@@ -259,7 +127,6 @@ const ButtonCustom = forwardRef(({
       ref={ref}
       type={props.type || 'button'}
       disabled={disabled}
-      style={buttonStyle}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}

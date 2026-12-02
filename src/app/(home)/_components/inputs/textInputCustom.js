@@ -2,18 +2,33 @@
 
 import React, { forwardRef, useId } from 'react';
 
+/**
+ * Textové pole portálu s rovnakými triedami ako Input z @id-sk/react.
+ * Štýly sú v idsk-components.css.
+ *
+ * Mapovanie na knižnicu:
+ *   inputSize: large → idsk-input--lg, small/medium → idsk-input--sm
+ *   error / errorMsg    → idsk-input--error (inak idsk-input--default)
+ *   subtitle            → idsk-input__subheading
+ *   description/caption → idsk-input__description
+ *   errorMsg            → idsk-input__error-description
+ *
+ * Rozšírenia portálu: fullWidth (idsk-input-container--full-width), prefix „Chyba:“.
+ */
+
 const cx = (...classes) => classes.filter(Boolean).join(' ');
 const normalizeReactId = (value) => value.replace(/:/g, '');
 const mergeIds = (...ids) => ids.filter(Boolean).join(' ') || undefined;
 
-const WarningIcon = ({ className = '' }) => (
+const WarningIcon = () => (
   <svg
-    className={className}
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
     focusable="false"
     viewBox="0 0 24 24"
     fill="currentColor"
+    width="20"
+    height="20"
   >
     <path d="M12 2 1 21h22L12 2Zm1 16h-2v-2h2v2Zm0-4h-2V9h2v5Z" />
   </svg>
@@ -51,49 +66,38 @@ const TextInputCustom = forwardRef(
   ) => {
     const generatedId = normalizeReactId(useId());
     const inputId = id || `input-${generatedId}`;
-    const subtitleId = subtitle ? `${inputId}-subtitle` : undefined;
-    const descriptionId =
-      description || caption ? `${inputId}-description` : undefined;
+    const subheadingId = subtitle ? `${inputId}-subheading` : undefined;
+    const hintText = description || caption;
+    const hintId = hintText ? `${inputId}-hint` : undefined;
     const errorId = errorMsg ? `${inputId}-error` : undefined;
 
     const hasError = error || Boolean(errorMsg);
     const isRequired = required ?? mandatory;
     const describedBy = mergeIds(
       externalDescribedBy,
-      subtitleId,
-      descriptionId,
+      subheadingId,
+      hintId,
+      hasError ? errorId : undefined
     );
-
-    const sizeClasses = {
-      small: 'h-[40px] px-4 text-[16px] leading-6',
-      medium: 'h-[40px] px-4 text-[16px] leading-6',
-      large: 'h-[48px] px-4 text-[19px] leading-7',
-    };
 
     return (
       <div
         className={cx(
-          'flex flex-col',
-          fullWidth ? 'w-full' : 'w-full max-w-[610px]',
+          'idsk-input-container',
+          fullWidth && 'idsk-input-container--full-width',
           className
         )}
       >
         {label && (
-          <label
-            htmlFor={inputId}
-            className={cx(
-              'mb-1 flex flex-col text-[19px] leading-7 text-[#212121]',
-              disabled && 'text-[#757575]'
-            )}
-          >
-            <span>
+          <label htmlFor={inputId} className="idsk-input__label">
+            <span className="idsk-input__label-text">
               {label}
               {isRequired ? (
-                <span aria-hidden="true" className="ml-1 text-[#C3112B]">
+                <span className="idsk-input__label-required" aria-hidden="true">
                   *
                 </span>
               ) : (
-                <span className="ml-1 text-[16px] font-normal leading-6 text-[#757575]">
+                <span className="idsk-input__label-not-required">
                   {optionalText}
                 </span>
               )}
@@ -102,15 +106,12 @@ const TextInputCustom = forwardRef(
         )}
 
         {subtitle && (
-          <span
-            id={subtitleId}
-            className="mb-2 text-[19px] leading-7 text-[#757575]"
-          >
+          <span id={subheadingId} className="idsk-input__subheading">
             {subtitle}
           </span>
         )}
 
-        <div className="relative flex w-full">
+        <div className="idsk-input__input-wrapper">
           <input
             {...props}
             id={inputId}
@@ -118,9 +119,7 @@ const TextInputCustom = forwardRef(
             name={name}
             type={type}
             autoComplete={autoComplete}
-            required={undefined} 
             aria-required={isRequired ? 'true' : undefined}
-            
             disabled={disabled}
             value={value}
             defaultValue={value === undefined ? defaultValue : undefined}
@@ -128,53 +127,32 @@ const TextInputCustom = forwardRef(
             placeholder={placeholder}
             aria-invalid={hasError ? 'true' : undefined}
             aria-describedby={describedBy}
-            aria-errormessage={hasError ? errorId : undefined}
             className={cx(
-              'w-full rounded-[5px] border-2 bg-white text-[#212121] outline-none transition-colors',
-              sizeClasses[inputSize] || sizeClasses.large,
-              'placeholder:text-[#757575]',
-              !disabled &&
-                'hover:ring-[4px] hover:ring-[#757575] focus:outline focus:outline-[3px] focus:outline-[#D96E00] focus:outline-offset-2',
-              disabled
-                ? 'cursor-not-allowed border-[#BDBDBD] bg-[#F5F5F5] text-[#757575]'
-                : hasError
-                  ? 'border-[#C3112B] pr-12'
-                  : 'border-[#424242]',
+              'idsk-input',
+              hasError ? 'idsk-input--error' : 'idsk-input--default',
+              inputSize === 'large' ? 'idsk-input--lg' : 'idsk-input--sm',
               inputClassName
             )}
           />
 
           {hasError && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 z-10 -translate-y-1/2 text-[#C3112B]"
-            >
-              <WarningIcon className="h-5 w-5" />
+            <span className="idsk-input__input-wrapper__error-icon" aria-hidden="true">
+              <WarningIcon />
             </span>
           )}
         </div>
 
-        {(description || caption || hasError) && (
-          <div className="mt-2 flex flex-col">
-            {(description || caption) && (
-              <span
-                id={descriptionId}
-                className="text-[16px] leading-6 text-[#757575]"
-              >
-                {description || caption}
-              </span>
-            )}
+        {hintText && (
+          <span id={hintId} className="idsk-input__description">
+            {hintText}
+          </span>
+        )}
 
-            {hasError && errorMsg && (
-              <span
-                id={errorId}
-                className="text-[19px] leading-7 text-[#C3112B]"
-              >
-                <span>Chyba: </span>
-                {errorMsg}
-              </span>
-            )}
-          </div>
+        {hasError && errorMsg && (
+          <span id={errorId} className="idsk-input__error-description">
+            <span>Chyba: </span>
+            {errorMsg}
+          </span>
         )}
       </div>
     );
