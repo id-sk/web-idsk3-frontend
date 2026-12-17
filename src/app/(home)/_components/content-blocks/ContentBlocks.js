@@ -44,6 +44,17 @@ export const SectionBlock = ({
   );
 };
 
+export const H2 = ({ children }) => (
+  <h2
+    className="
+      mb-1 mt-8 text-xl font-bold leading-[26px] tracking-normal text-black
+      sm:text-2xl sm:leading-[35px]
+    "
+  >
+    {children}
+  </h2>
+);
+
 export const H3 = ({ children }) => (
   <h3
     className="

@@ -26,18 +26,18 @@ export default function HomePage() {
               </h1>
               
               <Text className="mt-7 max-md:max-w-full">
-                Webové sídlo IDSK obsahuje verziu dizajnového systému IDSK 3. <strong>Aktuálna a platná verzia dizajnového systému IDSK 3.1.0 </strong> je dostupná výhradne vo Figma komunitnej knižnici.
+                Webové sídlo IDSK obsahuje verziu dizajnového systému IDSK 3. <strong>Aktuálna a platná verzia dizajnového systému IDSK 3.2.0 </strong> je dostupná výhradne vo Figma komunitnej knižnici.
               </Text>
               
               <div className="mt-10 self-start">
                 <ButtonCustom
-                  href="https://www.figma.com/community/file/1581301778555425083/idsk-3-1-0" 
+                  href="https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   variant="primary"
                   status="basic"
                   size="large"
-                  aria-label="Figma IDSK 3.1.0 (otvorí sa na novej karte)"
+                  aria-label="Figma IDSK 3.2.0 (otvorí sa na novej karte)"
                   iconRight={
                     <svg 
                       className="w-5 h-5 shrink-0" 
