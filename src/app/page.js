@@ -56,7 +56,7 @@ export default function HomePage() {
                     </svg>
                   }
                 >
-                  Figma IDSK 3.1.0
+                  Figma IDSK 3.2.0
                 </ButtonCustom>
               </div>
             </div>
